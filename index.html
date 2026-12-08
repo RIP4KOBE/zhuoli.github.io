@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Zhuo Li</title>
-  <meta content="Zhuo Li — humanoid robotics, dexterous grasping, bimanual manipulation and whole-body manipulation. Publications, invited talks and open-source projects." name="description">
+  <title>Zhuo Li | Robotics Research at CUHK</title>
+  <meta content="Zhuo Li, Robotics PhD student at CUHK. Research on agentic robotics and humanoid manipulation, with real-robot demonstrations, experience, publications and CV." name="description">
   <link rel="canonical" href="https://rip4kobe.github.io/zhuoli.github.io/">
   <meta content="Zhuo Li" name="keywords">
 
@@ -39,7 +39,7 @@
 <body>
 
   <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+  <button type="button" class="bi bi-list mobile-nav-toggle d-xl-none" aria-label="Toggle navigation" aria-controls="header" aria-expanded="false"></button>
 
   <!-- ======= Header ======= -->
   <header id="header">
@@ -60,28 +60,103 @@
       <nav id="navbar" class="nav-menu navbar">
         <ul>
           <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
+          <li><a href="#researchhighlights" class="nav-link scrollto"><i class="bx bx-bulb"></i> <span>Featured Research</span></a></li>
+          <li><a href="#experience" class="nav-link scrollto"><i class="bx bx-briefcase-alt-2"></i> <span>Experience</span></a></li>
+          <li><a href="#real-robots" class="nav-link scrollto"><i class="bx bx-chip"></i> <span>Real-Robot Experience</span></a></li>
           <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
           <li><a href="#news" class="nav-link scrollto"><i class="bx bx-news"></i> <span>News</span></a></li>
           <li><a href="#publications" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Publications</span></a></li>
           <li><a href="#talks" class="nav-link scrollto"><i class="bx bx-video-recording"></i> <span>Talks</span></a></li>
           <li><a href="#opensource" class="nav-link scrollto"><i class="bx bx-code-alt"></i> <span>Open Source</span></a></li>
           <li><a href="#services" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Academic Services</span></a></li>
-          <li><a href="assets/files/CV_Zhuo_Li_CUHK_Public.pdf" class="nav-link scrollto"><i class="bx bxs-file-doc"></i> <span>CV</span></a></li>
+          <li><a href="assets/files/CV_Zhuo_Li_CUHK_Public.pdf" class="nav-link"><i class="bx bxs-file-doc"></i> <span>CV</span></a></li>
         </ul>
       </nav><!-- .nav-menu -->
     </div>
   </header><!-- End Header -->
 
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
-    <div class="hero-container">
-      <h1>Zhuo Li | 李卓</h1>
-<!--      <p>I'm <span class="typed" data-typed-items="Designer, Developer, Freelancer, Photographer"></span></p>-->
-      <p>I love humanoid robots, but I break them quite often...</p>
-    </div>
-  </section><!-- End Hero -->
-
   <main id="main">
+    <section id="hero" class="intro">
+      <div class="container intro-layout">
+        <div>
+          <p class="affiliation">Robotics PhD student · The Chinese University of Hong Kong</p>
+          <h1>Zhuo Li <span lang="zh-CN">李卓</span></h1>
+          <p class="intro-lead">I study how robots use feedback to improve manipulation skills, from revising a failed grasp to coordinating the whole body on a real humanoid.</p>
+          <nav class="track-links" aria-label="Explore my research">
+            <a href="#agentic-robotics">Agentic Robotics <span aria-hidden="true">↓</span></a>
+            <a href="#humanoid-manipulation">Humanoid Manipulation <span aria-hidden="true">↓</span></a>
+          </nav>
+          <div class="intro-contacts">
+            <a href="assets/files/CV_Zhuo_Li_CUHK_Public.pdf"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> CV (PDF)</a>
+            <a href="mailto:zli@mae.cuhk.edu.hk"><i class="bi bi-envelope" aria-hidden="true"></i> Email</a>
+            <a href="https://scholar.google.com/citations?user=Vkan_K4AAAAJ&amp;hl=en">Google Scholar</a>
+          </div>
+        </div>
+        <figure class="intro-portrait">
+          <img src="assets/media/zhuo-with-walker.webp" alt="Zhuo Li standing beside the Walker humanoid robot" fetchpriority="high">
+          <figcaption>With the Walker humanoid</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="researchhighlights" class="feature-section">
+      <div class="container">
+        <div class="section-title"><h2>Featured Research</h2></div>
+        <div class="feature-grid">
+          <article class="feature" id="agentic-robotics" aria-labelledby="agentic-title">
+            <p class="track-name">Agentic Robotics</p>
+            <h3 id="agentic-title">ReSkill</h3>
+            <p class="feature-subtitle">Which part of a failed skill needs to change?</p>
+            <figure>
+              <video controls playsinline muted preload="none" poster="assets/media/reskill-tool-storage.webp" aria-label="ReSkill simulation of the revised tool-storage skill">
+                <source src="assets/media/reskill-tool-storage.mp4" type="video/mp4">
+                <a href="assets/media/reskill-tool-storage.mp4">Watch the tool-storage simulation</a>
+              </video>
+              <figcaption>Simulation · Pressing the raised edge seats the tilted tool.</figcaption>
+            </figure>
+            <p><strong>Equal-contribution author.</strong> Our coding agent traces a failure to a stage of the task, revises the skill and tests the change on the whole task before keeping it. The resulting programs succeeded in <strong>62 of 80 physical trials</strong> on the Xtrainer robot.</p>
+            <div class="project-links"><a href="https://zainzh.github.io/ReSkill/#case">Before &amp; after <span aria-hidden="true">↗</span></a><a href="https://arxiv.org/abs/2611.10510">Paper</a><a href="https://github.com/ZainZh/ReSkill">Code</a></div>
+          </article>
+          <article class="feature" id="humanoid-manipulation" aria-labelledby="humanoid-title">
+            <p class="track-name">Humanoid Manipulation</p>
+            <h3 id="humanoid-title">WholeBodyWAM</h3>
+            <p class="feature-subtitle">How can a humanoid bring a missed grasp back within reach?</p>
+            <figure>
+              <video controls playsinline muted preload="none" poster="assets/media/towel-recovery.webp" aria-label="A Unitree G1 misses a towel, steps forward, turns and grasps it on the second attempt">
+                <source src="assets/media/towel-recovery.mp4" type="video/mp4">
+                <a href="assets/media/towel-recovery.mp4">Watch the towel recovery</a>
+              </video>
+              <figcaption>Unitree G1 · The towel support is 10 cm farther away.</figcaption>
+            </figure>
+            <p><strong>First author.</strong> We connected a pretrained world-action model to whole-body controllers. When the first grasp misses, the G1 steps forward and turns before trying again. We evaluated the method on <strong>eight physical tasks</strong>.</p>
+            <div class="project-links"><a href="https://wholebodywam.github.io/#generalization">Recovery demo <span aria-hidden="true">↗</span></a><a href="https://arxiv.org/abs/2609.16644">Paper</a><a href="https://wholebodywam.github.io/">Project</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-title"><h2>Experience</h2></div>
+        <div class="experience-list">
+          <article><p class="exp-date">Sep 2023 – present</p><div><h3>PhD Researcher · The Chinese University of Hong Kong</h3><p>In the CLOVER Lab, I study how language and execution feedback guide robot manipulation. My first-author work includes <a href="https://rip4kobe.github.io/vla-pilot/">VLA-Pilot</a> on inference-time policy steering and <a href="#humanoid-manipulation">WholeBodyWAM</a> on humanoid loco-manipulation.</p></div></article>
+          <article><p class="exp-date">Jun – Sep 2021</p><div><h3>Research Intern · UBTECH Robotics</h3><p>At the Humanoid Robot Innovation Center in Shenzhen, I built a semantic grasping pipeline that combined object segmentation with grasp-point detection. Tests on a humanoid service robot reached 90.1% semantic grasping success across 40 previously unseen household objects.</p></div></article>
+          <article><p class="exp-date">Sep 2020 – Jul 2023</p><div><h3>Master’s Researcher · Huazhong University of Science and Technology</h3><p>In the HUST–UBTECH joint lab, I led projects on multi-fingered grasping. I developed reachability-aware grasp prediction and a simulation data pipeline for training on cluttered scenes. <a href="#walker-grasping">Walker II experiments</a></p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="real-robots" class="section-bg">
+      <div class="container">
+        <div class="section-title"><h2>Real-Robot Experience</h2></div>
+        <div class="robot-list">
+          <article><p class="robot-platform">Unitree G1 · WholeBodyWAM</p><h3>Redirecting a pour mid-task</h3><p>When a participant points to a different cup, the robot must revise the pour while holding the teapot. As first author of WholeBodyWAM, I studied how a model updates manipulation intent while a whole-body controller tracks the motion. The G1 redirected the teapot toward the indicated cup and then returned it.</p><a href="https://wholebodywam.github.io/#preference-generalization">Watch the physical trial ↗</a></article>
+          <article><p class="robot-platform">Dual-arm Franka · BiSAIL</p><h3>Adapting two arms to a spoken correction</h3><p>Changing one arm’s motion can break coordination with the other. I am the first author of BiSAIL, which uses language and visual feedback to adapt both arms together. We evaluated transfer on four physical Franka tasks using intent alignment, task adaptation and coordination.</p><a href="https://rip4kobe.github.io/BiSAIL/">Experiments ↗</a> · <a href="https://www.youtube.com/watch?v=JkaxUblCGz0">Video</a></article>
+          <article id="walker-grasping"><p class="robot-platform">Walker II · Multi-fingered grasping</p><h3>Finding a grasp the arm can reach</h3><p>A hand pose that fits an object may be unreachable from the robot’s current posture. I led the grasp-planning project and developed a reachability-aware predictor trained on simulated scenes. Tests on novel objects achieved 91.4% grasping success on the physical hand.</p><a href="https://www.youtube.com/watch?v=V6NAbrddj7E">Watch Walker II ↗</a> · <a href="https://github.com/RIP4KOBE/walker_6dof_grasping">Code</a></article>
+        </div>
+      </div>
+    </section>
+
 
     <section id="about" class="about">
       <div class="container">
@@ -93,17 +168,23 @@
         <div class="row">
 <!--          <div class="col-lg-4" data-aos="fade-right">-->
           <div class="col-lg-4">
-            <img src="assets/img/with_walker.jpg" class="img-fluid w-100 h-auto" alt="Zhuo Li with the Walker humanoid robot">
+            <figure class="signature">
+              <video controls playsinline muted loop preload="none" poster="assets/media/calligraphy.webp" aria-label="A humanoid robot writes Zhuo Li’s Chinese name with a brush">
+                <source src="assets/media/calligraphy.mp4" type="video/mp4">
+                <a href="assets/media/calligraphy.mp4">Play the calligraphy clip</a>
+              </video>
+              <figcaption>A humanoid writes my name, 李卓.</figcaption>
+            </figure>
           </div>
 <!--          <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">-->
           <div class="col-lg-8 pt-4 pt-lg-0 content">
 <!--            <h3></h3>-->
             <p>
-              Hi there! I am a third-year Ph.D. student in <a href="https://feichenlab.com/">CLOVER lab</a> at The Chinese University of Hong Kong (CUHK). I obtained my master's degree from Huazhong University of Science and Technology (HUST). I collaborated with <a href="https://calinon.ch/">Prof. Sylvain Calinon</a> and <a href="https://www.iit.it/people-details/-/people/darwin-caldwell">Prof. Darwin G. Caldwell</a> during my Ph.D. study. I was previously an intern at <a href="https://www.ubtrobot.com/en/">UBTECH Robotics.</a>
+              Hi there! I am a Ph.D. student in <a href="https://feichenlab.com/">CLOVER lab</a> at The Chinese University of Hong Kong (CUHK). I obtained my master's degree from Huazhong University of Science and Technology (HUST). I collaborated with <a href="https://calinon.ch/">Prof. Sylvain Calinon</a> and <a href="https://www.iit.it/en/people-details/-/people/darwin-caldwell">Prof. Darwin G. Caldwell</a> during my Ph.D. study. I was previously an intern at <a href="https://www.ubtrobot.com/en/about/company-profile">UBTECH Robotics.</a>
             </p>
 
             <p>
-              My long-term goal is to develop general-purpose humanoid assistants that can <strong>understand</strong>, <strong>adapt</strong>, and <strong>evolve</strong> alongside humans. I am always happy to chat or collaborate with people with different backgrounds. If you are interested in my work, please feel free to reach out!
+              My research focuses on <strong>whole-body intelligence and manipulation skill learning for humanoid robots</strong>. My long-term goal is to develop general-purpose humanoid assistants that can <strong>understand</strong>, <strong>adapt</strong>, and <strong>evolve</strong> alongside humans. I am always happy to chat or collaborate with people with different backgrounds. If you are interested in my work, please feel free to reach out!
             </p>
 
             <div class="row contact-links">
@@ -124,18 +205,12 @@
       </div>
     </section>
 
-    <section id="researchhighlights" class="facts">
-      <div class="container"><div class="section-title">
-        <h2>Research Interests</h2>
-        <p>My research focuses on <strong>whole-body intelligence and manipulation skill learning for humanoid robots</strong>. I work at the intersection of imitation learning, reinforcement learning, foundation models and robotics, with an emphasis on dexterous grasping, bimanual manipulation and whole-body manipulation in unstructured environments.</p>
-      </div></div>
-    </section>
-
     <section id="news" class="about section-bg">
       <div class="container">
         <div class="section-title"><h2>Latest News</h2></div>
         <ul class="news-list">
-          <li id="news-wholebodywam-jiqizhixin-20261022"><time datetime="2026-10-22T19:00:00+08:00">Oct 2026</time><div>Upcoming: I will present <strong>WholeBodyWAM</strong> in a live talk hosted by <strong>机器之心</strong> on 22 October 2026 at 19:00 (UTC+8). <a href="assets/img/WholeBodyWAM-jiqizhixin-talk-20261022.jpg" target="_blank" rel="noopener noreferrer">Announcement (poster)</a></div></li>
+          <li><time datetime="2026-11-07">Nov 2026</time><div>Our <strong>ReSkill</strong> preprint studies how a coding agent can revise a failed manipulation skill and verify the change. <a href="#agentic-robotics">Featured research</a> · <a href="https://arxiv.org/abs/2611.10510">Paper</a></div></li>
+          <li id="news-wholebodywam-jiqizhixin-20261022"><time datetime="2026-10-22T19:00:00+08:00">Oct 2026</time><div>I was invited by <strong>机器之心</strong> to present <strong>WholeBodyWAM</strong> on 22 October 2026 at 19:00 (UTC+8). <a href="assets/img/WholeBodyWAM-jiqizhixin-talk-20261022.jpg" target="_blank" rel="noopener noreferrer">Announcement (poster)</a></div></li>
           <li><time datetime="2026-10-15">Oct 2026</time><div>I gave an invited talk on <strong>WholeBodyWAM</strong> for 深蓝学院, discussing world-action models for humanoid whole-body manipulation. <a href="https://mp.weixin.qq.com/s/CTGaeoUjVg5YURtXy7uJKA" target="_blank" rel="noopener noreferrer">Announcement</a> · <a href="https://www.xiaohongshu.com/user/profile/5b6c5de0f7e8b90498e0f7fb" target="_blank" rel="noopener noreferrer">Talk replay on Xiaohongshu</a></div></li>
           <li><time datetime="2026-10-09">Oct 2026</time><div>Our new preprint <strong>ReAT</strong> introduces residual action tokenization for autoregressive robot policies. <a href="https://arxiv.org/abs/2610.13093" target="_blank" rel="noopener noreferrer">Paper</a></div></li>
           <li><time datetime="2026-09-15">Sep 2026</time><div>Introducing <strong>WholeBodyWAM</strong>: extending pre-trained world-action priors to humanoid loco-manipulation through WBC-grounded coordination. <a href="https://arxiv.org/abs/2609.16644" target="_blank" rel="noopener noreferrer">Paper</a> · <a href="https://wholebodywam.github.io/" target="_blank" rel="noopener noreferrer">Project</a> · <a href="https://mp.weixin.qq.com/s/CTGaeoUjVg5YURtXy7uJKA" target="_blank" rel="noopener noreferrer">Media coverage</a></div></li>
@@ -167,7 +242,7 @@
               <p class="publication-authors"><strong>Zhuo Li</strong>, Junjia Liu, Zhihao Li, Zhipeng Dong, Tao Teng, Yongsheng Ou, Darwin Caldwell, Fei Chen</p>
               <p class="publication-venue"><em>IEEE Transactions on Automation Science and Engineering (T-ASE)</em>, 2025</p>
 
-              <p class="publication-links"><a href="https://ieeexplore.ieee.org/document/10849537/" target="_blank" rel="noopener noreferrer">Paper</a><span aria-hidden="true"> / </span><a href="https://www.youtube.com/watch?v=KGx28DM1uCs" target="_blank" rel="noopener noreferrer">Video</a><span aria-hidden="true"> / </span><a href="https://github.com/RIP4KOBE/SayFunc" target="_blank" rel="noopener noreferrer">Code</a></p>
+              <p class="publication-links"><a href="https://ieeexplore.ieee.org/document/10849537/" target="_blank" rel="noopener noreferrer">Paper</a><span aria-hidden="true"> / </span><a href="https://www.youtube.com/watch?v=KGx28DM1uCs" target="_blank" rel="noopener noreferrer">Video</a><span aria-hidden="true"> / </span><a href="https://github.com/RIP4KOBE/SayFunc" target="_blank" rel="noopener noreferrer">Code (access required)</a></p>
               <p class="publication-summary">Language-guided dexterous functional grasp synthesis with LLM-generated grasp functionality and hand synergies, generalizing to novel functional concepts.</p>
             </div>
           </article>
@@ -311,7 +386,7 @@
           <article class="talk-entry" id="talk-wholebodywam-jiqizhixin-20261022">
             <p class="talk-date"><time datetime="2026-10-22T19:00:00+08:00">22 October 2026<br>19:00 (UTC+8)</time></p>
             <div><h3>WholeBodyWAM: World-Action Models for Humanoid Whole-Body Manipulation</h3>
-              <p>Invited by <strong>机器之心</strong> for an upcoming live talk.</p>
+              <p>Invited by <strong>机器之心</strong> for a live talk.</p>
               <p><a href="assets/img/WholeBodyWAM-jiqizhixin-talk-20261022.jpg" target="_blank" rel="noopener noreferrer">Announcement (poster)</a></p>
             </div>
           </article>
@@ -338,7 +413,7 @@
         <div class="section-title"><h2>Open Source</h2></div>
         <article class="opensource-card">
           <div class="opensource-icon" aria-hidden="true"><i class="bx bx-code-alt"></i></div>
-          <div><h3 class="opensource-heading"><a href="https://github.com/Skylark0924/Rofunc" target="_blank" rel="noopener noreferrer">Rofunc</a><a class="github-stars" href="https://github.com/Skylark0924/Rofunc/stargazers" target="_blank" rel="noopener noreferrer" aria-label="Rofunc has over 700 GitHub stars"><i class="bi bi-star-fill" aria-hidden="true"></i> 700+ stars</a></h3>
+          <div><h3 class="opensource-heading"><a href="https://github.com/Skylark0924/Rofunc" target="_blank" rel="noopener noreferrer">Rofunc</a><a class="github-stars" href="https://github.com/Skylark0924/Rofunc" target="_blank" rel="noopener noreferrer" aria-label="Rofunc has over 700 GitHub stars"><i class="bi bi-star-fill" aria-hidden="true"></i> 700+ stars</a></h3>
             <p>A Python toolkit for robot learning from demonstration and manipulation, covering demonstration collection, data processing, imitation and reinforcement learning, planning, and control.</p>
             <p class="opensource-links"><a href="https://github.com/Skylark0924/Rofunc" target="_blank" rel="noopener noreferrer">GitHub repository</a> · <a href="https://rofunc.readthedocs.io/" target="_blank" rel="noopener noreferrer">Documentation</a></p>
           </div>
@@ -375,7 +450,7 @@
     </div>
   </footer><!-- End  Footer -->
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#hero" aria-label="Back to top" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
 
   <dialog id="wechat-contact" class="contact-dialog" aria-labelledby="wechat-title">
