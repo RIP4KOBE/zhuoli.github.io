@@ -1,0 +1,23 @@
+/* HumanGPT adaptations to the authorized action-map and gallery layouts. */
+.research-article #signal-map .am-vector { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.research-article #signal-map .am-vector-track { background: var(--line); }
+.research-article #signal-map .am-selection-description { max-width: 63ch; }
+.research-article #signal-map .am-group-title { justify-content: flex-start; }
+.research-article #signal-map .am-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.research-article [data-human-gallery] .human-data-track { align-items: flex-start; overflow-y: hidden; }
+.research-article [data-human-gallery] .human-data-video { aspect-ratio: 16 / 9; }
+.research-article #forecast-gallery #pen-cap { aspect-ratio: 1440 / 274; }
+
+@container (max-width: 580px) {
+  .research-article #signal-map .am-group-title { font-size: 15px; }
+  .research-article #signal-map .am-output { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px; }
+  .research-article #signal-map .am-group-title { padding: 10px 5px; }
+  .research-article #signal-map .am-channel { padding: 4px 0; min-height: 32px; gap: 3px; font-size: 12px; }
+  .research-article #signal-map .am-channels { padding: 0 3px 6px; gap: 2px; }
+  .research-article #signal-map .am-selection-description { max-width: none; }
+  .research-article #signal-map .am-selected-count { max-width: 52px; }
+}
+
+@media (max-width:600px) {
+  .research-article #forecast-gallery #pen-cap { aspect-ratio: 480 / 822; max-height: 64svh; background: #0a0a0a; }
+}

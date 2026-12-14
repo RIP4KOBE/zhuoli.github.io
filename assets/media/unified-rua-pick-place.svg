@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-labelledby="title desc">
+  <title id="title">Dialogue and pick-and-place in unseen scenes</title>
+  <desc id="desc">Success within 15 seconds across 42 simulated episodes. Unified-RUA-4B scored 85.7 percent. Fast-RUA-4B scored 23.8 percent. Both bars use a zero to one hundred percent scale.</desc>
+  <rect width="480" height="300" fill="#f3f7fc"/>
+  <g font-family="Arial, sans-serif" fill="#14253c">
+    <text x="24" y="44" font-size="31" font-weight="700">Pick-and-place within 15 s</text>
+    <text x="25" y="80" font-size="23" fill="#485d75">42 trials in 7 simulated scenes</text>
+    <path d="M25 101H455" stroke="#ccd7e2"/>
+    <g font-size="27" font-weight="700">
+      <text x="25" y="144">Unified-RUA-4B</text>
+      <text x="455" y="144" text-anchor="end" fill="#174c9e">85.7%</text>
+      <text x="25" y="229">Fast-RUA-4B</text>
+      <text x="455" y="229" text-anchor="end">23.8%</text>
+    </g>
+    <g fill="#dde5ee">
+      <rect x="25" y="160" width="430" height="18" rx="3"/>
+      <rect x="25" y="245" width="430" height="18" rx="3"/>
+    </g>
+    <rect x="25" y="160" width="368.51" height="18" rx="3" fill="#225db4"/>
+    <rect x="25" y="245" width="102.34" height="18" rx="3" fill="#647a92"/>
+  </g>
+</svg>
