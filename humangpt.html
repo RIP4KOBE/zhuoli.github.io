@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Scaling humanoid foundation models with human manipulation experience. HumanGPT forecasts motion, first-person vision and hand contact. RobotGPT adapts five motion targets to a humanoid body.">
+  <meta name="description" content="Can we scale humanoid foundation models using only multimodal human experience? HumanGPT learns manipulation from human demonstrations, with zero robot demonstrations in pretraining and task-specific fine-tuning.">
   <title>HumanGPT · Phibotics Research</title>
   <link rel="icon" href="assets/img/cute-robot-icon.png">
   <link rel="stylesheet" href="assets/vendor/inter/inter.css">
@@ -13,29 +13,58 @@
   <link rel="stylesheet" href="assets/css/humangpt.css?v=subtitle2">
   <link rel="stylesheet" href="assets/css/humangpt-architecture.css?v=motion-encoding">
   <script defer src="assets/js/humangpt.js"></script>
-  <script defer src="assets/js/humangpt-architecture.js?v=cosmos-2b"></script>
-  <script defer src="assets/vendor/hls-1.6.13/hls.light.min.js"></script>
-  <script defer src="assets/js/waic-playback.js"></script>
-  <script defer src="assets/js/parcel-chapters.js?v=2"></script>
   <link rel="stylesheet" href="assets/css/humangpt-study.css?v=waic-single-column">
   <script defer src="assets/js/humangpt-overview.js?v=delta-flow"></script>
   <link rel="stylesheet" href="assets/css/humangpt-data.css?v=synthesis-refs">
   <script defer src="assets/js/humangpt-data.js?v=synthesis-refs"></script>
+<style>
+  .research-article .page-post { padding-top: 1rem; max-width: 73rem; }
+  .research-article #top { margin-block: 1.7rem 1.3rem; }
+  .research-article .project-lead {
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    line-height: 1.55;
+    max-width: 55rem;
+    margin: 1rem 0 .6rem;
+  }
+  .project-jumps { display: flex; column-gap: 1.5rem; row-gap: .4rem; flex-wrap: wrap; font-size: .92rem; }
+  .project-jumps a { border-bottom: 1px solid currentColor; }
+  .research-article #video { max-width: 100%; margin: 1rem 0 2.4rem; }
+  .research-article .media.has-video { padding: 0; }
+  .research-article .chapters { gap: .45rem 1.2rem; }
+  .research-article .chapters a:hover { text-decoration: underline; }
+  .research-article [id] { scroll-margin-top: 88px; }
+  .research-article .waic-recording.waic-film { width: 100%; max-width: 720px; margin-inline: auto; }
+  .waic-film .cap a { white-space: nowrap; }
+  .research-article .system-table { font-size: .955rem; }
+  @media(min-width: 961px) {
+    .research-article .chapters { grid-template-columns: repeat(4,auto); }
+    .research-article .toc-rail { max-height: calc(100dvh - 3rem); overflow: auto; }
+  }
+  @media(max-width: 480px) {
+    .research-article #top { margin-top: .65rem; }
+    .research-article .project-jumps { gap: .45rem 1rem; }
+    .research-article .system-table th, .research-article .system-table td { padding-inline: .25rem; }
+    .research-article .system-table td { font-size: .88rem; }
+    .waic-film-heading strong { font-size: 1.15rem; }
+  }
+</style>
+  <link rel="stylesheet" href="assets/css/hg-study.css?v=human-only2">
+  <script defer src="assets/js/hg-study.js?v=human-only2"></script>
 </head>
 <body>
 <a href="#top" class="skip-link">Skip to article</a>
 <header id="global-header" class="global-header">
   <div class="site-container header-inner">
-    <a class="identity" href="index.html#experience-phibotics" aria-label="Phibotics project experience on Zhuo Li’s homepage">
+    <a class="identity" href="https://rip4kobe.github.io/zhuoli.github.io/#experience-phibotics" aria-label="Phibotics project experience on Zhuo Li’s homepage">
       <span class="company-emblem" aria-hidden="true"><img src="assets/img/phibotics-wordmark.png" alt=""></span><span>Phibotics Research</span>
     </a>
     <button class="mobile-menu" type="button" aria-controls="global-links" aria-expanded="false" aria-label="Open navigation"><i></i><i></i><i></i></button>
     <nav class="global-links" id="global-links" aria-label="Site navigation">
       <details class="section-menu"><summary>Research</summary><div class="drop-panel"><a href="#method">Overview</a><a href="#architecture">HumanGPT</a><a href="#data">Data</a><a href="#experiments">Results</a></div></details>
-      <a href="index.html#about">About</a><a href="index.html#publications">Publications</a>
-      <a href="index.html#experience">Projects</a><a href="index.html#talks">Talks</a>
+      <a href="https://rip4kobe.github.io/zhuoli.github.io/#about">About</a><a href="https://rip4kobe.github.io/zhuoli.github.io/#publications">Publications</a>
+      <a href="https://rip4kobe.github.io/zhuoli.github.io/#experience">Projects</a><a href="https://rip4kobe.github.io/zhuoli.github.io/#talks">Talks</a>
       <a class="contact" href="mailto:zli@mae.cuhk.edu.hk">Contact</a>
-      <span class="page-switch"><a href="index.html#experience-phibotics">Profile</a><a href="#top" aria-current="page">Project</a></span>
+      <span class="page-switch"><a href="https://rip4kobe.github.io/zhuoli.github.io/#experience-phibotics">Profile</a><a href="#top" aria-current="page">Project</a></span>
     </nav>
   </div>
 </header>
@@ -44,68 +73,140 @@
 <main class="page page-post">
   <header class="block" id="top">
     <h1 class="post-title">HumanGPT</h1>
-    <p class="constraint">Scaling humanoid foundation models with human manipulation experience.</p>
-    <div class="meta"><span>December 2026</span><span>Phibotics</span></div>
+    <p class="constraint" id="central-question">Can we scale humanoid foundation models using only multimodal human experience?</p>
+    <div class="meta"><span>December 2026</span><span>Phibotics</span><a href="https://rip4kobe.github.io/zhuoli.github.io/#experience-phibotics">Zhuo Li · Head of Algorithms</a></div>
+    <p class="project-lead">HumanGPT learns manipulation from human demonstrations alone, using <strong>zero robot demonstrations</strong> for both pretraining and task-specific fine-tuning. We built a corpus of <a href="#dataset-composition">2,683.5 hours of multimodal human data</a> and used about 50 additional human demonstrations to teach a Unitree G1 to turn and feed parcels.</p>
+    <nav class="project-jumps" aria-label="Project highlights">
+      <a href="#architecture">How HumanGPT learns</a>
+      <a href="#contact-results">Fingertip forecasts</a>
+      <a href="#parcel">G1 parcel feeding</a>
+      <a href="#waic">WAIC 2026</a>
+    </nav>
   </header>
-  <div class="block" id="video">
-    <div class="media has-video"><video id="main-demo" data-hero autoplay muted controls playsinline preload="metadata" aria-label="A person handles a bottle, with body tracking, first-person vision and hand-contact readings" poster="assets/media/phi/humangpt-bottle-streams.jpg" src="assets/media/phi/humangpt-bottle-streams.mp4"></video></div>
-    <p class="cap">A bottle-handling episode captured with the skill suit. The head camera records the wearer’s view, body tracking records the reach, and the gloves measure contact at both hands.</p>
-  </div>
+      <figure class="hg-media" id="video">
+      <div class="media has-video"><video id="parcel-film" data-hero tabindex="0" controls muted playsinline preload="metadata" src="assets/media/phi/parcel-humangpt.mp4?v=muted2" poster="assets/media/phi/parcel-humangpt.jpg" aria-label="Parcel feeding from skill-suit capture to Unitree deployment with Dex3 and Dex1-1 grippers"><track kind="captions" src="data:text/vtt;charset=utf-8,WEBVTT%0A%0A00%3A00%3A00.000%20--%3E%2000%3A00%3A10.000%0ASkill-suit%20data%20collection.%20A%20person%20handles%20parcels%0Awhile%20their%20movement%20and%20first-person%20view%20are%20recorded.%0A%0A00%3A00%3A10.000%20--%3E%2000%3A00%3A17.000%0AHumanGPT%20training%20example.%20Recent%20observations%20provide%0Athe%20input.%20The%20recorded%20continuation%20supplies%20the%20target.%0A%0A00%3A00%3A17.000%20--%3E%2000%3A00%3A32.000%0AUnitree%20with%20the%20Dex3%20three-finger%20gripper.%0AThe%20robot%20grasps%2C%20turns%20and%20pushes%20parcels.%20Footage%20at%203%C3%97%20speed.%0A%0A00%3A00%3A32.000%20--%3E%2000%3A00%3A47.000%0AUnitree%20with%20the%20Dex1-1%20two-finger%20gripper.%0AThe%20robot%20repeats%20the%20feeding%20cycle.%20Footage%20at%203%C3%97%20speed.%0A" srclang="en" label="English"></video></div>
+      <figcaption class="cap">A human demonstration, the recorded training target and two Unitree G1 runs. Both robot clips play at 3× speed. <a href="#parcel">See operating-speed results</a>.</figcaption>
+      <nav class="chapters" aria-label="Parcel feeding chapters">
+        <a href="assets/media/phi/parcel-humangpt.mp4?v=muted2#t=0" data-start="0"><time>0:00</time> Skill-suit data collection</a>
+        <a href="assets/media/phi/parcel-humangpt.mp4?v=muted2#t=10" data-start="10"><time>0:10</time> Recorded training target</a>
+        <a href="assets/media/phi/parcel-humangpt.mp4?v=muted2#t=17" data-start="17"><time>0:17</time> Dex3 · Three fingers</a>
+        <a href="assets/media/phi/parcel-humangpt.mp4?v=muted2#t=32" data-start="32"><time>0:32</time> Dex1-1 · Two fingers</a>
+      </nav>
+    </figure>
   <div class="article-layout">
     <aside class="toc-rail">
       <p class="toc-label">Contents</p>
       <button class="toc-toggle" type="button" aria-expanded="true" aria-controls="article-contents" hidden>Contents<span aria-hidden="true" class="toc-chevron"></span></button>
-      <nav class="toc-side" id="article-contents" aria-label="Table of contents"><ol><li><a href="#video">Video</a></li><li class="num"><a href="#idea">Introduction</a></li><li class="num"><a href="#method">Overview</a></li><li class="num"><a href="#architecture">HumanGPT</a></li><li class="num"><a href="#data">Data</a><ol class="sub"><li><a href="#dataset-composition">Dataset composition</a></li><li><a href="#open-data">Open-data synthesis</a></li><li><a href="#motion-synthesis">Whole-body motion</a></li><li><a href="#tactile-synthesis">Tactile synthesis</a></li><li><a href="#skill-suit">Skill suit</a></li></ol></li><li class="num"><a href="#experiments">Results</a><ol class="sub"><li><a href="#chair">Chair pushing</a></li><li><a href="#parcel">Parcel feeding</a></li><li><a href="#waic">WAIC 2026</a></li></ol></li><li class="num"><a href="#summary">Summary</a></li><li><a href="#references">References</a></li></ol></nav>
+      <nav class="toc-side" id="article-contents" aria-label="Table of contents">
+        <ol>
+          <li><a href="#video">Parcel video</a></li>
+          <li class="num"><a href="#idea">Introduction</a></li>
+          <li class="num"><a href="#method">Human to humanoid</a></li>
+          <li class="num"><a href="#architecture">HumanGPT</a>
+            <ol class="sub">
+              <li><a href="#model-architecture">Model architecture</a></li>
+              <li><a href="#prediction-tasks">Prediction tasks</a></li>
+              <li><a href="#motion-format">53D motion</a></li>
+              <li><a href="#touch-format">50D touch</a></li>
+              <li><a href="#visual-alignment">Visual alignment</a></li>
+              <li><a href="#configs">Training strategy</a></li>
+              <li><a href="#online">Closed-loop control</a></li>
+            </ol>
+          </li>
+          <li class="num"><a href="#data">Data</a>
+            <ol class="sub">
+              <li><a href="#dataset-composition">Dataset composition</a></li>
+              <li><a href="#motion-synthesis">Whole-body motion</a></li>
+              <li><a href="#tactile-synthesis">Tactile synthesis</a></li>
+              <li><a href="#skill-suit">Skill suit</a></li>
+            </ol>
+          </li>
+          <li class="num"><a href="#experiments">Results</a>
+            <ol class="sub">
+              <li><a href="#ablation">Motion errors</a></li>
+              <li><a href="#contact-results">Fingertip forecasts</a></li>
+              <li><a href="#parcel">Parcel feeding</a></li>
+              <li><a href="#waic">WAIC 2026</a></li>
+            </ol>
+          </li>
+      <li class="num"><a href="#summary">Conclusions</a></li>
+          <li><a href="#references">References</a></li>
+        </ol>
+      </nav>
     </aside>
     <div class="article-body">
 <section class="block" id="idea">
   <div class="prose">
     <h2>Introduction</h2>
-    <p><strong>We regard human manipulation experience as a key source of data for scaling humanoid foundation models.</strong> When people manipulate objects, their hands, torso and feet move together. Recording the person directly preserves details of that coordination alongside a first-person view of the scene and measurements of hand contact.</p>
-    <p>In teleoperation, an operator adjusts their movements to the controls and range of motion of a particular robot. A wearable skill suit lets people move as they ordinarily would. It also lets many people collect experience in parallel, without a robot at every recording site.</p>
+    <p><strong>How can we collect more manipulation experience without a robot at every recording site?</strong> When a person turns a parcel, the wrists rotate, the torso leans over the table and the feet support the reach. First-person video, whole-body motion and fingertip pressure capture complementary parts of the same action.</p>
+    <p>During teleoperation, people adjust their movements to the controls and reach of a particular robot. A wearable skill suit lets people handle objects directly. Many people can record tasks in parallel. We can also recover motion and estimate contact from existing first-person videos.</p>
     <p>The challenge is that humans and humanoids have different action spaces. Their limbs have different proportions, and their joints allow different movements. One established approach is to retarget human motion offline into a chosen robot’s action space and train a policy to track it, as in <a href="https://proceedings.mlr.press/v270/he25b.html">OmniH2O</a>. The training targets then reflect that robot’s geometry. Applying the same procedure to another body requires a new mapping.</p>
     <p>A second route uses human experience for pretraining and robot data for post-training. <a href="https://lambdahumanoid.github.io/">λ₀</a> first learns hand motion from egocentric human recordings, then trains on whole-body human movement aligned to the target robot. In its final stage, task-aligned human demonstrations and native robot demonstrations ground the policy in actions the humanoid can execute.</p>
     <h3 id="shared-body">Human as Humanoid</h3>
-    <p><strong>Can we scale a humanoid foundation model using human manipulation experience alone?</strong> Offline retargeting ties the training targets to a particular body. Robot-grounded post-training requires data from the target hardware. HumanGPT explores a shared action space in which the model can learn where the hands should move and how the body supports them directly from human recordings. Each humanoid then adapts the resulting motion reference to its own geometry at execution.</p>
+    <p>Our approach separates learning a manipulation skill from fitting that skill to a particular robot. We train HumanGPT to predict a motion reference shared by people and humanoids. At execution time, RobotGPT fits that reference to the robot’s body. This lets us add human recordings without first converting each one into joint commands for the G1.</p>
+    <p>Three differences matter when the robot takes over. Its limbs have different proportions, its camera sees a different hand and its sensors measure contact differently. We address them with a <a href="#motion-format">shared motion reference</a>, <a href="#visual-alignment">visual alignment</a> and a <a href="#touch-format">common fingertip representation</a>.</p>
   </div>
   <figure class="hg-routes">
     <div class="hg-routes-inner">
       <p class="route-label">Offline retargeting</p>
-      <ol class="hg-route"><li>Human manipulation experience</li><li>Retarget motion into one robot’s action space</li><li>Train that robot’s tracking policy</li></ol>
-      <p class="route-label">Human pretraining and robot post-training · λ₀</p>
-      <ol class="hg-route"><li>Human manipulation experience</li><li>Pretrain on hand motion, then align whole-body human motion to the robot</li><li>Post-train with task-aligned human and robot demonstrations</li></ol>
+      <ol class="hg-route"><li>Multimodal human experience</li><li>Retarget motion into one robot’s action space</li><li>Train that robot’s tracking policy</li></ol>
+      <p class="route-label">Human pretraining and robot post-training</p>
+      <ol class="hg-route"><li>Multimodal human experience</li><li>Learn from human motion and align it to the target robot</li><li>Post-train with task-aligned human and robot demonstrations</li></ol>
       <p class="route-label">Human as Humanoid</p>
-      <ol class="hg-route proposed"><li>Human manipulation experience</li><li>Learn manipulation priors directly in the shared action space</li><li>Adapt the reference to each robot online</li></ol>
+      <ol class="hg-route hg-human-route"><li>Multimodal human experience</li><li>Learn manipulation priors directly in the shared action space</li><li>Adapt the reference to each robot online</li></ol>
     </div>
-    <figcaption class="cap">Where does the robot enter? Offline retargeting uses its geometry to construct training targets. λ₀ uses robot alignment during training and robot demonstrations in post-training. HumanGPT explores learning the shared prior from human experience alone and fitting it to each body at execution.</figcaption>
+    <figcaption class="cap">Where does the robot enter? The first route uses the robot’s geometry to define training targets. The second uses robot demonstrations during fine-tuning. In HumanGPT, the tracking controller adapts the shared motion to the robot at execution time.</figcaption>
   </figure>
 </section>
 <section class="block" id="method">
   <div class="prose">
     <h2>From Human Experience to Humanoid Manipulation</h2>
-    <p><strong>Five poses describe the movement that humans and humanoids share.</strong> Each pose tracks the position and orientation of one body site over time. The two wrists specify where the hands should move. The root and both soles describe how the body travels and where the feet provide support. A humanoid can follow these targets with a different combination of joint angles.</p>
+    <p><strong>Our central insight is that people and humanoids can describe a manipulation skill through the same five body targets.</strong> The wrists describe how the hands approach and turn the parcel. The pelvis describes how the body moves with the reach. The soles describe where the feet provide support.</p>
+    <p>These five targets preserve the coordination between reach, body motion and support. The person and the robot can follow the same reference with different elbow and knee angles. RobotGPT determines the robot’s joint motion during execution.</p>
+    <p><strong>A common ground frame ties the five targets together.</strong> At the start of each forecast, we establish a frame on the ground between the feet. It stays fixed throughout the forecast, even if a foot moves. The next forecast starts from a new frame based on the latest stance.</p>
   </div>
-  <figure class="shared-pose-figure">
-    <a href="assets/media/phi/shared-five-point-reference.png" aria-label="Open the full-size five-point motion reference">
-      <img src="assets/media/phi/shared-five-point-reference.png" width="1903" height="826" loading="lazy" decoding="async" alt="Horizontal schematic of human manipulation, the shared five-point reference, and humanoid manipulation. Corresponding markers identify the root, left and right wrists, and left and right soles on both bodies.">
+  <figure class="shared-pose-figure" id="parcel-reference">
+    <a href="assets/media/study/parcel-five-point.png" target="_blank" rel="noopener" aria-label="Open the full-size illustration of a shared parcel turn">
+      <img src="assets/media/study/parcel-five-point.png" width="1903" height="826" alt="A person and a humanoid turn a parcel with both hands. Orange markers show both wrists, the pelvis and both soles. The center diagram connects the five targets." loading="lazy">
     </a>
-    <figcaption class="cap">The root, wrists and soles define a common motion reference. Across a manipulation sequence, the same five targets can guide bodies with different joint configurations. <a href="assets/media/phi/shared-five-point-reference.png">View full size</a></figcaption>
+    <figcaption class="cap">In this illustration, the wrists turn the parcel while the pelvis and feet support the reach. The same five targets allow different elbow and knee configurations. <a href="#parcel">See the recorded trials ↓</a></figcaption>
   </figure>
   <div class="prose">
-    <p><strong>HumanGPT predicts a shared motion reference. RobotGPT translates it for the humanoid that will execute it.</strong> Given a task instruction and recent observations, HumanGPT forecasts five pose trajectories along with the expected first-person view and hand contact. The motion trajectories pass to RobotGPT, which fits them to the humanoid’s current configuration and joint limits. Its controller executes a short segment.</p>
-    <p>After execution, the humanoid sends its measured state and available sensory observations directly to HumanGPT. These observations give the next prediction a new starting point. The feedback path in the figure describes the proposed online system.</p>
+    <p><strong>HumanGPT predicts the motion. RobotGPT tracks it.</strong> Given a task instruction, recent images and the measured body state, HumanGPT predicts how the five targets and the scene will change. Ten additional values describe finger closure. During parcel feeding, the robot maps those values to its hand and uses grasp-phase rules to trigger opening and closing.</p>
+    <p>RobotGPT follows a short segment within the robot’s joint limits. While it moves, new camera frames and measured state return to HumanGPT. If the parcel shifts on the table, the next forecast can adjust the reach.</p>
   </div>
-  <figure class="hg-loop"><div class="hg-loop-inner"><svg class="loop-view loop-desktop" viewBox="0 0 744 292" aria-hidden="true"><defs><marker id="tip-wide" markerWidth="7" markerHeight="7" refX="5.8" refY="3.5" orient="auto" viewBox="0 0 7 7"><path d="M0 0 7 3.5 0 7Z" fill="#8b604d"/></marker></defs><text x="18" y="24" text-anchor="start" class="diagram-band">OFFLINE LEARNING</text><g data-loop-state="0"><rect class="box" x="17" y="36" width="158" height="54" rx="4"/><text x="96.0" y="59" text-anchor="middle" class="diagram-source"><tspan>Human manipulation</tspan> <tspan x="96.0" dy="19">experience</tspan></text></g><g data-loop-state="0"><path class="wire" d="M94 91V148" marker-end="url(#tip-wide)"/></g><text x="106" y="115" text-anchor="start" class="diagram-note">recorded training signals</text><text x="315" y="115" text-anchor="start" class="diagram-band">ONLINE DESIGN</text><g data-loop-state="0 1 3"><rect class="box" x="17" y="151" width="158" height="54" rx="4"/><text x="96.0" y="174" text-anchor="middle" class="diagram-title">HumanGPT</text><text x="96.0" y="193" text-anchor="middle" class="diagram-note">world model</text></g><g data-loop-state="1"><path class="wire" d="M176 179H286" marker-end="url(#tip-wide)"/></g><text x="231" y="161" text-anchor="middle" class="diagram-note">five-point goals</text><g data-loop-state="1 2"><rect class="box" x="290" y="151" width="160" height="54" rx="4"/><text x="370.0" y="174" text-anchor="middle" class="diagram-title">RobotGPT</text><text x="370.0" y="193" text-anchor="middle" class="diagram-note">body-specific adapter</text></g><g data-loop-state="2"><path class="wire" d="M451 179H566" marker-end="url(#tip-wide)"/></g><text x="509" y="161" text-anchor="middle" class="diagram-note">commands</text><g data-loop-state="2 3"><rect class="box" x="570" y="151" width="155" height="54" rx="4"/><text x="647.5" y="174" text-anchor="middle" class="diagram-title">Humanoid</text><text x="647.5" y="193" text-anchor="middle" class="diagram-note">execute segment</text></g><g data-loop-state="3"><path class="wire feedback-wire" d="M648 206V248H95V209" marker-end="url(#tip-wide)"/></g><text x="370" y="274" text-anchor="middle" class="diagram-note">Measured humanoid state and sensory observations</text></svg><svg class="loop-view loop-mobile" viewBox="0 0 324 447" aria-hidden="true"><defs><marker id="tip-phone" markerWidth="7" markerHeight="7" refX="5.8" refY="3.5" orient="auto" viewBox="0 0 7 7"><path d="M0 0 7 3.5 0 7Z" fill="#8b604d"/></marker></defs><text x="12" y="22" text-anchor="start" class="diagram-band">OFFLINE LEARNING</text><g data-loop-state="0"><rect class="box" x="7" y="33" width="159" height="54" rx="4"/><text x="86.5" y="56" text-anchor="middle" class="diagram-source"><tspan>Human manipulation</tspan> <tspan x="86.5" dy="19">experience</tspan></text></g><g data-loop-state="0"><path class="wire" d="M86 88V144" marker-end="url(#tip-phone)"/></g><text x="97" y="112" text-anchor="start" class="diagram-note">recorded training signals</text><text x="174" y="134" text-anchor="start" class="diagram-band">ONLINE DESIGN</text><g data-loop-state="0 1 3"><rect class="box" x="12" y="147" width="149" height="54" rx="4"/><text x="86.5" y="170" text-anchor="middle" class="diagram-title">HumanGPT</text><text x="86.5" y="189" text-anchor="middle" class="diagram-note">world model</text></g><g data-loop-state="1"><path class="wire" d="M86 202V258" marker-end="url(#tip-phone)"/></g><text x="97" y="224" text-anchor="start" class="diagram-note">five-point goals</text><g data-loop-state="1 2"><rect class="box" x="12" y="261" width="149" height="54" rx="4"/><text x="86.5" y="284" text-anchor="middle" class="diagram-title">RobotGPT</text><text x="86.5" y="303" text-anchor="middle" class="diagram-note">body-specific adapter</text></g><g data-loop-state="2"><path class="wire" d="M86 316V373" marker-end="url(#tip-phone)"/></g><text x="97" y="346" text-anchor="start" class="diagram-note">commands</text><g data-loop-state="2 3"><rect class="box" x="12" y="376" width="149" height="54" rx="4"/><text x="86.5" y="399" text-anchor="middle" class="diagram-title">Humanoid</text><text x="86.5" y="418" text-anchor="middle" class="diagram-note">execute segment</text></g><g data-loop-state="3"><path class="wire feedback-wire" d="M162 403H198V173H166" marker-end="url(#tip-phone)"/></g><text x="208" y="274" text-anchor="start" class="diagram-note">Measured state</text><text x="208" y="293" text-anchor="start" class="diagram-note">and sensory</text><text x="208" y="312" text-anchor="start" class="diagram-note">observations</text></svg><div class="hg-loop-controls" role="group" aria-label="Trace the system loop"><button type="button" data-loop-step="0" data-detail="Motion, first-person vision and hand contact provide training signals where the recording contains them. Future samples supply the prediction targets." aria-pressed="true">Learn</button><button type="button" data-loop-step="1" data-detail="HumanGPT forecasts movement and sensory outcomes. It sends the five motion trajectories to RobotGPT." aria-pressed="false">Predict</button><button type="button" data-loop-step="2" data-detail="RobotGPT fits the targets to this humanoid’s geometry. The controller executes the resulting reference segment." aria-pressed="false">Execute</button><button type="button" data-loop-step="3" data-detail="The humanoid sends its measured state and available sensory observations directly to HumanGPT for the next prediction." aria-pressed="false">Update</button><button class="loop-play" type="button">Play sequence</button></div><p class="loop-description" role="status">Motion, first-person vision and hand contact provide training signals where the recording contains them. Future samples supply the prediction targets.</p></div>
-    <figcaption class="cap">Solid arrows follow the motion reference into execution. The dashed arrow carries the humanoid’s measurements directly to HumanGPT.</figcaption>
-  </figure>
-  <div class="prose">
-    <p>Learning in the shared action space allows the same manipulation prior to be reused across bodies. A new humanoid needs an adapter for its own geometry, while the human training corpus can be reused without retargeting every recording. In simulation, measured images and poses can condition the next forecast. Closed-loop tactile correction on hardware remains to be evaluated.</p>
-  </div>
+  <figure class="hg-loop"><div class="hg-loop-inner"><svg class="loop-view loop-desktop" viewBox="0 0 744 340" aria-hidden="true"><defs><marker id="tip-wide" markerWidth="7" markerHeight="7" refX="5.8" refY="3.5" orient="auto" viewBox="0 0 7 7"><path d="M0 0 7 3.5 0 7Z" fill="#8b604d"/></marker></defs><text x="18" y="24" text-anchor="start" class="diagram-band">OFFLINE LEARNING</text><g data-loop-state="0"><rect class="box" x="17" y="36" width="158" height="54" rx="4"/><text x="96.0" y="59" text-anchor="middle" class="diagram-source"><tspan>Multimodal human</tspan> <tspan x="96.0" dy="19">experience</tspan></text></g><g data-loop-state="0"><path class="wire" d="M94 91V148" marker-end="url(#tip-wide)"/></g><text x="106" y="115" text-anchor="start" class="diagram-note">recorded training signals</text><text x="315" y="115" text-anchor="start" class="diagram-band">CLOSED-LOOP EXECUTION</text><g data-loop-state="0 1 3"><rect class="box" x="17" y="151" width="158" height="54" rx="4"/><text x="96.0" y="174" text-anchor="middle" class="diagram-title">HumanGPT</text><text x="96.0" y="193" text-anchor="middle" class="diagram-note" style="font-size:12px">unified world model</text></g><g data-loop-state="1"><path class="wire" d="M176 179H286" marker-end="url(#tip-wide)"/></g><text x="231" y="161" text-anchor="middle" class="diagram-note">five-point goals</text><g data-loop-state="1 2"><rect class="box" x="290" y="151" width="160" height="54" rx="4"/><text x="370.0" y="174" text-anchor="middle" class="diagram-title">RobotGPT</text><text x="370.0" y="193" text-anchor="middle" class="diagram-note">body-specific adapter</text></g><g data-loop-state="2"><path class="wire" d="M451 179H566" marker-end="url(#tip-wide)"/></g><text x="509" y="161" text-anchor="middle" class="diagram-note">commands</text><g data-loop-state="2 3"><rect class="box" x="570" y="151" width="155" height="54" rx="4"/><text x="647.5" y="174" text-anchor="middle" class="diagram-title">Humanoid</text><text x="647.5" y="193" text-anchor="middle" class="diagram-note">execute segment</text></g><g data-loop-state="3"><path class="wire feedback-wire" d="M684 206V296H95V209" marker-end="url(#tip-wide)"/></g><g data-loop-state="2"><path class="wire feedback-wire" d="M615 206V239H370V209" marker-end="url(#tip-wide)"/></g>
+    <text x="492" y="261" text-anchor="middle" class="diagram-note">Body state for tracking</text>
+    <text x="386" y="319" text-anchor="middle" class="diagram-note">New camera images and body state for the next prediction</text></svg><svg class="loop-view loop-mobile" viewBox="0 0 324 447" aria-hidden="true"><defs><marker id="tip-phone" markerWidth="7" markerHeight="7" refX="5.8" refY="3.5" orient="auto" viewBox="0 0 7 7"><path d="M0 0 7 3.5 0 7Z" fill="#8b604d"/></marker></defs><text x="12" y="22" text-anchor="start" class="diagram-band">OFFLINE LEARNING</text><g data-loop-state="0"><rect class="box" x="7" y="33" width="159" height="54" rx="4"/><text x="86.5" y="56" text-anchor="middle" class="diagram-source"><tspan>Multimodal human</tspan> <tspan x="86.5" dy="19">experience</tspan></text></g><g data-loop-state="0"><path class="wire" d="M86 88V144" marker-end="url(#tip-phone)"/></g><text x="97" y="112" text-anchor="start" class="diagram-note">recorded training signals</text><text x="174" y="134" text-anchor="start" class="diagram-band">EXECUTION</text><g data-loop-state="0 1 3"><rect class="box" x="12" y="147" width="149" height="54" rx="4"/><text x="86.5" y="170" text-anchor="middle" class="diagram-title">HumanGPT</text><text x="86.5" y="189" text-anchor="middle" class="diagram-note" style="font-size:12px">unified world model</text></g><g data-loop-state="1"><path class="wire" d="M86 202V258" marker-end="url(#tip-phone)"/></g><text x="97" y="224" text-anchor="start" class="diagram-note">five-point goals</text><g data-loop-state="1 2"><rect class="box" x="12" y="261" width="149" height="54" rx="4"/><text x="86.5" y="284" text-anchor="middle" class="diagram-title">RobotGPT</text><text x="86.5" y="303" text-anchor="middle" class="diagram-note">body-specific adapter</text></g><g data-loop-state="2"><path class="wire" d="M86 316V373" marker-end="url(#tip-phone)"/></g><text x="77" y="346" text-anchor="end" class="diagram-note">commands</text><g data-loop-state="2 3"><rect class="box" x="12" y="376" width="149" height="54" rx="4"/><text x="86.5" y="399" text-anchor="middle" class="diagram-title">Humanoid</text><text x="86.5" y="418" text-anchor="middle" class="diagram-note">execute segment</text></g><g data-loop-state="3"><path class="wire feedback-wire" d="M162 417H226V173H166" marker-end="url(#tip-phone)"/></g><g data-loop-state="2"><path class="wire feedback-wire" d="M162 391H192V288H166" marker-end="url(#tip-phone)"/></g>
+    <text x="236" y="211" class="diagram-note">New images</text>
+    <text x="236" y="229" class="diagram-note">and body</text>
+    <text x="236" y="247" class="diagram-note">state</text>
+    <text x="178" y="343" text-anchor="end" class="diagram-note">Body state</text></svg><div class="hg-loop-controls" role="group" aria-label="Trace the system loop"><button type="button" data-loop-step="0" data-detail="Both pretraining and task fine-tuning use human demonstrations. The 53D reference describes the body and fingers." aria-pressed="true">Learn</button><button type="button" data-loop-step="1" data-detail="HumanGPT predicts five body targets and ten finger closures. The controller uses motion, while the video forecast can be decoded for inspection." aria-pressed="false">Predict</button><button type="button" data-loop-step="2" data-detail="RobotGPT uses measured body state to correct tracking errors as the humanoid executes a short segment." aria-pressed="false">Execute</button><button type="button" data-loop-step="3" data-detail="New camera frames and the measured 53D body state return to HumanGPT. It updates the plan while the current segment is running." aria-pressed="false">Update</button><button class="loop-play" type="button">Play sequence</button></div><p class="loop-description" role="status">Both pretraining and task fine-tuning use human demonstrations. The 53D reference describes the body and fingers.</p></div>
+  <figcaption class="cap">The short return path carries body state to RobotGPT for tracking. The longer path brings new images and body state to HumanGPT for the next prediction.</figcaption>
+</figure>
+  <div class="prose"><p>The same wrist motion can produce very different images and contact patterns. A person feels the parcel through a glove, while a G1 grips it with two or three fingers. We train HumanGPT to relate these observations to the shared motion reference.</p></div>
 </section>
-<section class="block" id="architecture"><div class="prose"><h2>HumanGPT</h2></div>
-<div class="prose"><h3>A human-centric unified world model</h3>
-<p>HumanGPT is a <strong>human-centric unified world model (UWM)</strong> that learns from human manipulation experience. A demonstration records how the body moves and how the scene changes as a person acts. When glove measurements are available, it also records when and where the hands make contact. HumanGPT learns to forecast these signals over a shared time window.</p>
-<p>Given a task instruction and a short observation history, a diffusion Transformer jointly denoises future tokens for the selected modalities. In training, the recorded future supplies the targets. At inference, the model has only the instruction and observations up to the present. The current <strong>Cosmos 2B five-point model</strong> takes five recent first-person images and one frame of body state. It predicts eight images at 5 Hz and 32 motion samples at 20 Hz over the same <strong>1.6 seconds</strong>.</p></div>
+<section class="block" id="architecture">
+  <div class="prose">
+    <h2>HumanGPT</h2>
+    <p>As a person turns a parcel, the label comes into view, the wrists rotate and the load shifts between fingers. HumanGPT models these changes together. In the G1 demonstrations the robot acts on the predicted motion. The offline forecasts let us inspect the expected view and fingertip contact.</p>
+    <h3 id="model-architecture">Model Architecture</h3>
+    <p><strong>One Transformer models vision, motion and touch.</strong> We initialize the 28-layer, 2,048-wide backbone from <a href="#ref-cosmos">Cosmos-Predict2.5-2B</a>. A frozen Cosmos-Reason1-7B encoder supplies the task instruction through cross-attention. Separate projections connect the backbone to 53D motion and 50D fingertip signals.</p>
+    <p><strong>From camera images to motion.</strong> A frozen Wan 2.1 video autoencoder (VAE) compresses five recent camera images. Motion tokens read the observed and evolving future visual features alongside the current body state. A one-way attention mask keeps action tokens out of the video stream. During training, <a href="#visual-alignment">V-JEPA and Ego32</a> supervise the visual features.</p>
+  </div>
+  <figure class="hg-visual-path" aria-label="Encoding recent images and rendering predicted video">
+    <div class="hg-vpath">
+      <strong>Encode observations</strong>
+      <ol><li>5 camera frames</li><li>Wan 2.1 encoder</li><li>16-channel latents</li><li>Cosmos 2B DiT</li></ol>
+      <strong>Render a forecast</strong>
+      <ol><li>Predicted tokens</li><li>Future video latents</li><li>Wan 2.1 decoder</li><li>8 RGB frames</li></ol>
+    </div>
+    <figcaption class="cap">The Wan decoder renders <a href="#contact-results">RGB forecasts</a> for inspection. The controller can act on the motion reference without waiting for RGB decoding.</figcaption>
+  </figure>
+  <div class="prose">
+    <h3 id="prediction-tasks">Multimodal Prediction Tasks</h3>
+    <p>Select a task to see what is observed, what enters the future part of the sequence and what the model predicts. The five modes describe how the streams interact. The <a href="#configs">training schedule</a> determines which losses update the model at each stage.</p>
+  </div>
 <figure class="architecture-figure hg-architecture" id="humangpt-architecture" aria-labelledby="hf-figure-caption">
   <div class="hf-frame" data-hf-player data-stage="training" data-target="all" data-phase="0">
     <div class="hf-toolbar">
@@ -114,20 +215,22 @@
           <button type="button" class="hf-button" data-hf-stage="training" aria-pressed="true">Training</button>
           <button type="button" class="hf-button" data-hf-stage="inference" aria-pressed="false">Inference</button>
         </div>
-        <div class="hf-buttons hf-targets" role="group" aria-label="Offline prediction targets">
-          <button type="button" class="hf-button" data-hf-target="motion" aria-pressed="false">Motion only</button>
-          <button type="button" class="hf-button" data-hf-target="vision" aria-pressed="false">Motion + vision</button>
+        <div class="hf-buttons hf-targets" role="group" aria-label="Select a training task">
+          <button type="button" class="hf-button" data-hf-target="motion" aria-pressed="false">Motion</button>
+          <button type="button" class="hf-button" data-hf-target="video" aria-pressed="false">Video</button>
+          <button type="button" class="hf-button" data-hf-target="joint" aria-pressed="false">Motion + vision</button>
+          <button type="button" class="hf-button" data-hf-target="inverse" aria-pressed="false">Inverse dynamics</button>
           <button type="button" class="hf-button" data-hf-target="all" aria-pressed="true">Motion + vision + touch</button>
         </div>
       </div>
       <button type="button" class="hf-button hf-pause" data-hf-pause>Pause</button>
     </div>
-    <div class="hf-caption"><span data-hf-caption>Joint prediction · Motion, first-person video and tactile contact</span><span class="hf-live"><i aria-hidden="true"></i><span data-hf-status>Playing</span></span></div>
+    <div class="hf-caption"><span data-hf-caption>Joint prediction · Motion, video and touch</span><span class="hf-live"><i aria-hidden="true"></i><span data-hf-status>Playing</span></span></div>
     <div class="hf-mobile-flow" aria-label="Signal flow">
-      <div class="hf-mobile-motion" data-hf-mobile-step="0"><strong>Observed history</strong><span data-hf-mobile-history>Body motion, first-person frames and glove readings</span></div>
-      <div data-hf-mobile-step="1"><strong>HumanGPT</strong><span data-hf-mobile-model>Joint denoising of future motion, view and contact</span></div>
-      <div data-hf-mobile-step="2"><strong data-hf-mobile-inspect>Predicted future</strong><span data-hf-mobile-future>Body and hand poses, first-person frames and tactile change</span></div>
-      <div class="hf-mobile-return" data-hf-mobile-step="3"><strong data-hf-mobile-update>Training update</strong><span data-hf-mobile-next>Recorded future targets supervise the joint model.</span></div>
+      <div class="hf-mobile-motion" data-hf-mobile-step="0"><strong>Observed history</strong><span data-hf-mobile-history>Current body state, five first-person images and fingertip observations</span></div>
+      <div data-hf-mobile-step="1"><strong>HumanGPT</strong><span data-hf-mobile-model>Wan 2.1 VAE and a shared 28-layer Transformer</span></div>
+      <div data-hf-mobile-step="2"><strong data-hf-mobile-inspect>Predicted future</strong><span data-hf-mobile-future>53D motion, future video latents and fingertip contact</span></div>
+      <div class="hf-mobile-return" data-hf-mobile-step="3"><strong data-hf-mobile-update>Training update</strong><span data-hf-mobile-next>Motion and touch losses guide adaptation. The video backbone stays frozen.</span></div>
       <figure class="hf-mobile-reference">
         <figcaption>Five-point motion reference</figcaption>
         <img src="assets/media/phi/humangpt-five-point-interface.svg" width="300" height="225" alt="Five target poses on a human body facing the viewer: the root, left and right wrists, and left and right soles.">
@@ -136,71 +239,81 @@
     <div class="hf-view"><button type="button" class="hf-button" data-hf-zoom aria-pressed="false" aria-controls="hf-scroll">Enlarge diagram</button></div>
     <div class="hf-scroll" id="hf-scroll" tabindex="0" role="region" aria-label="HumanGPT architecture diagram">
       <svg class="hf-figure" viewBox="0 0 1200 510" width="1200" height="510" role="img" aria-labelledby="hf-svg-title hf-svg-desc">
-        <title id="hf-svg-title">HumanGPT world model and RobotGPT motion interface</title>
-        <desc id="hf-svg-desc">Read from the bottom up. Motion, first-person video and hand-contact history condition the model. The training view shows dense motion and the available sensory targets. The Cosmos 2B inference view forecasts video and five-point motion. In the five-point inference view, motion targets pass to RobotGPT. After the humanoid executes the reference, its measured state and available sensor observations return directly to HumanGPT.</desc>
+        <title id="hf-svg-title">HumanGPT with the Wan 2.1 VAE and the RobotGPT motion interface</title>
+        <desc id="hf-svg-desc">Read from bottom to top. The shared Transformer processes the active signals in color. Motion can read visual features. The table distinguishes observations, future inputs and predictions. At execution, only the motion reference goes to the control system.</desc>
         <defs><marker id="hf-motion-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#B4663D"/></marker><marker id="hf-vision-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#467A58"/></marker><marker id="hf-touch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#416E94"/></marker><marker id="hf-bridge-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#586158"/></marker></defs>
         <rect x="14" y="12" width="826" height="326" rx="12" fill="#fff" stroke="#dedede" stroke-width="1.1"/>
         <text x="36" y="43" font-size="29" text-anchor="start" fill="#202C2A" font-weight="600">HumanGPT</text>
-        <text x="37" y="66" font-size="18" text-anchor="start" fill="#586158" >Multimodal Human-Centric Unified World Model</text>
+        <text x="37" y="66" font-size="18" text-anchor="start" fill="#586158" >Unified world model · Cosmos-Predict2.5-2B</text>
         <g data-stream="motion">
    <rect x="44" y="88" width="240" height="240" rx="9" fill="#fff" stroke="#B4663D" stroke-width="1.1"/>
    <text x="164" y="113" font-size="21" text-anchor="middle" fill="#B4663D" font-weight="600">Body motion</text>
-   <text x="164" y="138" font-size="14" text-anchor="middle" fill="#B4663D" data-future-motion>Future body + hand poses</text>
+   <text x="164" y="138" font-size="14" text-anchor="middle" fill="#B4663D" data-future-motion>32 samples · 20 Hz</text>
    <g class="hf-tokens hf-future" data-stream="motion"><rect x="79" y="149" width="22" height="20" rx="2" fill="#F0E2D8" stroke="#B4663D" style="--token-index:0" /><rect x="109" y="149" width="22" height="20" rx="2" fill="#F0E2D8" stroke="#B4663D" style="--token-index:1" /><rect x="139" y="149" width="22" height="20" rx="2" fill="#F0E2D8" stroke="#B4663D" style="--token-index:2" /><rect x="169" y="149" width="22" height="20" rx="2" fill="#F0E2D8" stroke="#B4663D" style="--token-index:3" /><text x="213" y="166" font-size="18" text-anchor="middle" fill="#B4663D" >…</text><rect x="229" y="149" width="22" height="20" rx="2" fill="#F0E2D8" stroke="#B4663D" style="--token-index:5" /></g>
    <path class="hf-route" data-band="output" d="M164 209 V163" stroke="#B4663D" marker-end="url(#hf-motion-arrow)"/>
-   <g class="hf-tokens hf-history" data-stream="motion"><rect x="79" y="281" width="22" height="20" rx="2" fill="#F0E2D8" stroke="#B4663D" style="--token-index:0" /><rect x="109" y="281" width="22" height="20" rx="2" fill="#F0E2D8" stroke="#B4663D" style="--token-index:1" /><rect x="139" y="281" width="22" height="20" rx="2" fill="#F0E2D8" stroke="#B4663D" style="--token-index:2" /><rect x="169" y="281" width="22" height="20" rx="2" fill="#F0E2D8" stroke="#B4663D" style="--token-index:3" /><text x="213" y="298" font-size="18" text-anchor="middle" fill="#B4663D" >…</text><rect x="229" y="281" width="22" height="20" rx="2" fill="#F0E2D8" stroke="#B4663D" style="--token-index:5" /></g>
-   <path class="hf-route" data-band="input" d="M164 358 V306" stroke="#B4663D" marker-end="url(#hf-motion-arrow)"/>
-   <text x="164" y="319" font-size="14" text-anchor="middle" fill="#586158" >Pose tokens</text>
+   <g class="hf-tokens hf-history" data-stream="motion"><rect x="153" y="281" width="22" height="20" rx="2" fill="#F0E2D8" stroke="#B4663D"/></g>
+   <path class="hf-route" data-band="input" d="M164 358 V329" stroke="#B4663D" marker-end="url(#hf-motion-arrow)"/>
+   <text x="164" y="319" font-size="14" text-anchor="middle" fill="#586158" >Motion projection</text>
    <rect x="44" y="358" width="240" height="132" rx="7" fill="#F0E2D8" stroke="#B4663D" stroke-width="1.1"/>
-   <text x="57" y="381" font-size="18" text-anchor="start" fill="#B4663D" font-weight="600" data-motion-heading>Motion history</text>
-   <text x="57" y="401" font-size="14" text-anchor="start" fill="#38413b" data-history-motion>159D SMPL-H</text>
-   <g aria-hidden="true" fill="#B4663D"><path d="M60 443h194" fill="none" stroke="#B4663D" opacity=".6"/><rect x="61" y="436" width="18" height="14" rx="2" fill="#B4663D" opacity="0.29"/><rect x="104" y="436" width="18" height="14" rx="2" fill="#B4663D" opacity="0.43"/><rect x="147" y="436" width="18" height="14" rx="2" fill="#B4663D" opacity="0.57"/><rect x="190" y="436" width="18" height="14" rx="2" fill="#B4663D" opacity="0.71"/><rect x="233" y="436" width="18" height="14" rx="2" fill="#B4663D" opacity="0.85"/><text x="59" y="475" font-size="13">Earlier</text><text x="254" y="475" font-size="13" text-anchor="end">Latest pose</text></g>
+   <text x="57" y="381" font-size="18" text-anchor="start" fill="#B4663D" font-weight="600" data-motion-heading>Body state</text>
+   <text x="57" y="401" font-size="14" text-anchor="start" fill="#38413b" data-history-motion>1 current sample · 53D</text>
+   <g fill="#B4663D" aria-hidden="true"><path d="M61 443H254" stroke="#B4663D" opacity=".38"/><rect x="233" y="436" width="18" height="14" rx="2"/><text x="254" y="475" font-size="14" text-anchor="end">Current pose</text></g>
  </g>
 <g data-stream="vision">
    <rect x="308" y="88" width="240" height="240" rx="9" fill="#fff" stroke="#467A58" stroke-width="1.1"/>
    <text x="428" y="113" font-size="21" text-anchor="middle" fill="#467A58" font-weight="600">First-person vision</text>
-   <text x="428" y="138" font-size="14" text-anchor="middle" fill="#467A58" >Future first-person frames</text>
+   <text x="428" y="138" font-size="14" text-anchor="middle" fill="#467A58" >Future video latents</text>
    <g class="hf-tokens hf-future" data-stream="vision"><rect x="343" y="149" width="22" height="20" rx="2" fill="#E0E7DE" stroke="#467A58" style="--token-index:0" /><rect x="373" y="149" width="22" height="20" rx="2" fill="#E0E7DE" stroke="#467A58" style="--token-index:1" /><rect x="403" y="149" width="22" height="20" rx="2" fill="#E0E7DE" stroke="#467A58" style="--token-index:2" /><rect x="433" y="149" width="22" height="20" rx="2" fill="#E0E7DE" stroke="#467A58" style="--token-index:3" /><text x="477" y="166" font-size="18" text-anchor="middle" fill="#467A58" >…</text><rect x="493" y="149" width="22" height="20" rx="2" fill="#E0E7DE" stroke="#467A58" style="--token-index:5" /></g>
    <path class="hf-route" data-band="output" d="M428 209 V163" stroke="#467A58" marker-end="url(#hf-vision-arrow)"/>
    <g class="hf-tokens hf-history" data-stream="vision"><rect x="343" y="281" width="22" height="20" rx="2" fill="#E0E7DE" stroke="#467A58" style="--token-index:0" /><rect x="373" y="281" width="22" height="20" rx="2" fill="#E0E7DE" stroke="#467A58" style="--token-index:1" /><rect x="403" y="281" width="22" height="20" rx="2" fill="#E0E7DE" stroke="#467A58" style="--token-index:2" /><rect x="433" y="281" width="22" height="20" rx="2" fill="#E0E7DE" stroke="#467A58" style="--token-index:3" /><text x="477" y="298" font-size="18" text-anchor="middle" fill="#467A58" >…</text><rect x="493" y="281" width="22" height="20" rx="2" fill="#E0E7DE" stroke="#467A58" style="--token-index:5" /></g>
-   <path class="hf-route" data-band="input" d="M428 358 V306" stroke="#467A58" marker-end="url(#hf-vision-arrow)"/>
-   <text x="428" y="319" font-size="14" text-anchor="middle" fill="#586158" >Visual latents</text>
+   <path class="hf-route" data-band="input" d="M428 358 V329" stroke="#467A58" marker-end="url(#hf-vision-arrow)"/>
+   <text x="428" y="319" font-size="14" text-anchor="middle" fill="#586158" >Visual patch embedding</text>
    <rect x="308" y="358" width="240" height="132" rx="7" fill="#E0E7DE" stroke="#467A58" stroke-width="1.1"/>
    <text x="321" y="381" font-size="18" text-anchor="start" fill="#467A58" font-weight="600">Vision history</text>
-   <text x="321" y="401" font-size="14" text-anchor="start" fill="#38413b" data-vision-encoder>Ego camera · Wan 2.2 VAE</text>
+   <text x="321" y="401" font-size="14" text-anchor="start" fill="#38413b" data-vision-encoder>5 frames · Wan 2.1 VAE</text>
    <g aria-hidden="true" fill="#467A58"><path d="M323 443h194" fill="none" stroke="#467A58" opacity=".6"/><rect x="324" y="436" width="18" height="14" rx="2" fill="#467A58" opacity="0.29"/><rect x="367" y="436" width="18" height="14" rx="2" fill="#467A58" opacity="0.43"/><rect x="410" y="436" width="18" height="14" rx="2" fill="#467A58" opacity="0.57"/><rect x="453" y="436" width="18" height="14" rx="2" fill="#467A58" opacity="0.71"/><rect x="496" y="436" width="18" height="14" rx="2" fill="#467A58" opacity="0.85"/><text x="322" y="475" font-size="13">Earlier</text><text x="517" y="475" font-size="13" text-anchor="end">Latest frame</text></g>
  </g>
 <g data-stream="touch">
    <rect x="572" y="88" width="240" height="240" rx="9" fill="#fff" stroke="#416E94" stroke-width="1.1"/>
    <text x="692" y="113" font-size="21" text-anchor="middle" fill="#416E94" font-weight="600">Bimanual touch</text>
-   <text x="692" y="138" font-size="14" text-anchor="middle" fill="#416E94" data-touch-target>Change from last reading</text>
+   <text x="692" y="138" font-size="14" text-anchor="middle" fill="#416E94" data-touch-target>40 continuous + 10 contact</text>
    <g class="hf-tokens hf-future" data-stream="touch"><rect x="607" y="149" width="22" height="20" rx="2" fill="#E0EAF1" stroke="#416E94" style="--token-index:0" /><rect x="637" y="149" width="22" height="20" rx="2" fill="#E0EAF1" stroke="#416E94" style="--token-index:1" /><rect x="667" y="149" width="22" height="20" rx="2" fill="#E0EAF1" stroke="#416E94" style="--token-index:2" /><rect x="697" y="149" width="22" height="20" rx="2" fill="#E0EAF1" stroke="#416E94" style="--token-index:3" /><text x="741" y="166" font-size="18" text-anchor="middle" fill="#416E94" >…</text><rect x="757" y="149" width="22" height="20" rx="2" fill="#E0EAF1" stroke="#416E94" style="--token-index:5" /></g>
    <path class="hf-route" data-band="output" d="M692 209 V163" stroke="#416E94" marker-end="url(#hf-touch-arrow)"/>
    <g class="hf-tokens hf-history" data-stream="touch"><rect x="607" y="281" width="22" height="20" rx="2" fill="#E0EAF1" stroke="#416E94" style="--token-index:0" /><rect x="637" y="281" width="22" height="20" rx="2" fill="#E0EAF1" stroke="#416E94" style="--token-index:1" /><rect x="667" y="281" width="22" height="20" rx="2" fill="#E0EAF1" stroke="#416E94" style="--token-index:2" /><rect x="697" y="281" width="22" height="20" rx="2" fill="#E0EAF1" stroke="#416E94" style="--token-index:3" /><text x="741" y="298" font-size="18" text-anchor="middle" fill="#416E94" >…</text><rect x="757" y="281" width="22" height="20" rx="2" fill="#E0EAF1" stroke="#416E94" style="--token-index:5" /></g>
-   <path class="hf-route" data-band="input" d="M692 358 V306" stroke="#416E94" marker-end="url(#hf-touch-arrow)"/>
-   <text x="692" y="319" font-size="14" text-anchor="middle" fill="#586158" >Tactile tokens</text>
+   <path class="hf-route" data-band="input" d="M692 358 V329" stroke="#416E94" marker-end="url(#hf-touch-arrow)"/>
+   <text x="692" y="319" font-size="14" text-anchor="middle" fill="#586158" >Gated tactile features</text>
    <rect x="572" y="358" width="240" height="132" rx="7" fill="#E0EAF1" stroke="#416E94" stroke-width="1.1"/>
    <text x="585" y="381" font-size="18" text-anchor="start" fill="#416E94" font-weight="600">Tactile history</text>
-   <text x="585" y="401" font-size="14" text-anchor="start" fill="#38413b" >256 raw channels per hand</text>
-   <g aria-hidden="true" fill="#416E94"><path d="M589 443h194" fill="none" stroke="#416E94" opacity=".6"/><rect x="590" y="436" width="18" height="14" rx="2" fill="#416E94" opacity="0.29"/><rect x="633" y="436" width="18" height="14" rx="2" fill="#416E94" opacity="0.43"/><rect x="676" y="436" width="18" height="14" rx="2" fill="#416E94" opacity="0.57"/><rect x="719" y="436" width="18" height="14" rx="2" fill="#416E94" opacity="0.71"/><rect x="762" y="436" width="18" height="14" rx="2" fill="#416E94" opacity="0.85"/><text x="588" y="475" font-size="13">Earlier</text><text x="783" y="475" font-size="13" text-anchor="end">Latest reading</text></g>
+   <text x="585" y="401" font-size="14" text-anchor="start" fill="#38413b" >50 values + 50 validity flags</text>
+   <g fill="#416E94" aria-hidden="true"><circle cx="596" cy="441" r="7" opacity="0.5"/><circle cx="616" cy="441" r="7" opacity="0.59"/><circle cx="636" cy="441" r="7" opacity="0.6799999999999999"/><circle cx="656" cy="441" r="7" opacity="0.77"/><circle cx="676" cy="441" r="7" opacity="0.86"/><circle cx="708" cy="441" r="7" opacity="0.5"/><circle cx="728" cy="441" r="7" opacity="0.59"/><circle cx="748" cy="441" r="7" opacity="0.6799999999999999"/><circle cx="768" cy="441" r="7" opacity="0.77"/><circle cx="788" cy="441" r="7" opacity="0.86"/><text x="636" y="475" font-size="14" text-anchor="middle">Left hand</text><text x="748" y="475" font-size="14" text-anchor="middle">Right hand</text></g>
  </g>
-        <text x="808" y="43" font-size="15" text-anchor="end" fill="#586158" data-hf-example-title>Task instruction</text>
+        <text x="808" y="43" font-size="15" text-anchor="end" fill="#586158" data-hf-example-title>Language · Cosmos-Reason1</text>
         <g data-hf-transformer>
           <rect x="58" y="205" width="744" height="42" rx="9" fill="#F6F3F9" stroke="#B9A5CC" stroke-width="1.1"/>
           <rect x="54" y="210" width="744" height="42" rx="9" fill="#F2EEF6" stroke="#A992C0" stroke-width="1.1"/>
           <rect x="50" y="215" width="744" height="42" rx="9" fill="#EFEAF4" stroke="#9A7EB4" stroke-width="1.1"/>
-          <text x="420" y="242" font-size="23" text-anchor="middle" fill="#6E4F92" font-weight="600">Joint denoising · Diffusion Transformer</text>
-          <text x="776" y="242" font-size="18" text-anchor="end" fill="#8766A7" data-hf-layers>×14</text>
+          <text x="420" y="242" font-size="23" text-anchor="middle" fill="#6E4F92" font-weight="600">Shared diffusion Transformer  ·  width 2,048</text>
+          <g class="hg-cross"><path d="M397 189H202" fill="none" stroke="#49624f" stroke-width="1.8" marker-end="url(#hf-vision-arrow)"/><rect x="230" y="178" width="132" height="19" fill="white" rx="4"/><text x="296" y="192" font-size="14" fill="#355844" text-anchor="middle">Visual features</text></g>
+          <g class="hg-given-vision"><path d="M428 169V189H184" fill="none" stroke="#467A58" stroke-width="1.8" marker-end="url(#hf-vision-arrow)"/><rect x="219" y="178" width="170" height="19" fill="white" rx="4"/><text x="304" y="193" font-size="14" fill="#355844" text-anchor="middle">Encoded video</text></g>
+          <text x="776" y="242" font-size="18" text-anchor="end" fill="#8766A7" data-hf-layers>×28</text>
+        </g>
+        <g class="hf-video-output">
+          <rect x="865" y="88" width="320" height="240" rx="9" fill="#f7faf7" stroke="#cedbd0"/>
+          <text x="1025" y="128" text-anchor="middle" fill="#355844" font-size="20" font-weight="600">Video forecast</text>
+          <text x="1025" y="168" text-anchor="middle" fill="#20372a" font-size="18">Future Wan latents</text>
+          <path d="M1025 181v28" stroke="#467a58" fill="none" marker-end="url(#hf-vision-arrow)"/>
+          <text x="1025" y="237" text-anchor="middle" fill="#20372a" font-size="18">Optional Wan decoder</text>
+          <text x="1025" y="276" text-anchor="middle" fill="#355844" font-size="17">8 RGB frames</text>
         </g>
         <g class="hf-bridge">
           <rect x="865" y="12" width="320" height="326" rx="12" fill="#fff" stroke="#dedede" stroke-width="1.1"/>
           <text x="884" y="43" font-size="24" text-anchor="start" fill="#202C2A" font-weight="600">Shared motion targets</text>
-          <text x="884" y="65" font-size="16" text-anchor="start" fill="#586158">Position and orientation</text>
+          <text x="884" y="65" font-size="16" text-anchor="start" fill="#586158">Five body targets + finger closure</text>
           <image x="869" y="80" width="312" height="240" href="assets/media/phi/humangpt-five-point-interface.svg"/>
           <path class="hf-route" data-band="bridge" d="M840 181 H864 M1024 339 V358" stroke="#586158" marker-end="url(#hf-bridge-arrow)"/>
           <rect x="865" y="358" width="320" height="68" rx="8" fill="#F3F4F3" stroke="#9CA59F" stroke-width="1.1"/>
-          <text x="884" y="385" font-size="23" fill="#202C2A" font-weight="600">RobotGPT</text>
-          <text x="884" y="411" font-size="16" fill="#202C2A">Fit the five targets to this body.</text>
+          <text x="884" y="385" font-size="18" fill="#202C2A" font-weight="600">Body · RobotGPT tracking</text>
+          <text x="884" y="411" font-size="17" fill="#202C2A">Hands · Mapping and phase rules</text>
           <path class="hf-route" data-band="bridge" d="M1025 427 V450" stroke="#586158" marker-end="url(#hf-bridge-arrow)"/>
           <rect x="865" y="453" width="320" height="37" rx="6" fill="#fff" stroke="#9CA59F" stroke-width="1.1"/>
           <text x="1025" y="478" font-size="19" text-anchor="middle" fill="#202C2A" font-weight="600">Humanoid execution</text>
@@ -208,7 +321,7 @@
         <g class="hf-feedback">
           <path class="hf-route" data-band="feedback" d="M1025 492 V518 H428 V492" stroke="#586158" stroke-dasharray="5 4" marker-end="url(#hf-bridge-arrow)"/>
           <path class="hf-route" data-band="feedback" d="M428 518 H164 V492" stroke="#586158" stroke-dasharray="5 4" marker-end="url(#hf-bridge-arrow)"/>
-          <text x="593" y="545" font-size="17" text-anchor="middle" fill="#39443c">Measured humanoid state and observations return directly to HumanGPT</text>
+          <text x="593" y="545" font-size="17" text-anchor="middle" fill="#39443c">New camera frames and measured body state return to HumanGPT</text>
         </g>
       </svg>
     </div>
@@ -219,13 +332,20 @@
       <button type="button" data-hf-phase="2" aria-pressed="false"><span class="hf-phase-number">03</span><span data-hf-label>Inspect</span></button>
       <button type="button" data-hf-phase="3" aria-pressed="false"><span class="hf-phase-number">04</span><span data-hf-label>Update</span></button>
     </div>
-    <p class="hf-detail" data-hf-detail>The instruction sets the goal. The observed history contains motion, first-person video and available glove readings.</p>
+    <div class="hg-matrix" aria-live="polite" aria-atomic="true"><table aria-label="Inputs and targets for the selected task"><thead><tr><th scope="col">Signal</th><th scope="col">Observed</th><th scope="col">Future input</th><th scope="col">Predict</th></tr></thead><tbody data-task-rows></tbody></table></div>
+    <p class="hf-detail" data-hf-detail>HumanGPT reads the task instruction and the available observations.</p>
   </div>
-  <figcaption class="cap" id="hf-figure-caption">The training view illustrates the dense motion, vision and tactile configuration used for offline learning. Switch to Inference to follow the Cosmos 2B model’s five-point motion reference, with finger closure, from prediction to execution. Measured body state and available observations return to HumanGPT for the next prediction.</figcaption>
+    <figcaption class="cap" id="hf-figure-caption">Read upward from observed signals to predicted signals. The video backbone stays frozen during touch integration.</figcaption>
 </figure>
-<div class="prose hg-model-description">
-<p><strong>The five-point motion reference.</strong> Each motion sample has 53 dimensions. Each wrist and each sole has a 3D position and a 6D orientation, accounting for 18 wrist values and 18 sole values. Seven values encode gravity direction, pelvis height, horizontal displacement and change in heading. Ten more specify finger closure, one per finger. These targets describe where the hands should go and how the body should move to support them. RobotGPT fits the five body targets to the robot’s geometry and joint limits.</p>
-</div>
+  <details class="hg-expand"><summary>How information moves between streams</summary>
+    <p><strong>Video.</strong> The model predicts future video latents from the image history and instruction. No future action is supplied. In joint prediction, motion tokens can read the video features, but video tokens cannot read motion. The mask controls attention within a forward pass. Training losses can still change shared weights when the backbone is unfrozen.</p>
+    <p><strong>Inverse dynamics.</strong> The recorded future video is encoded and supplied as a clean condition for motion prediction. At deployment the future view is unknown, so the model uses its own evolving visual features.</p>
+    <p><strong>Touch.</strong> Seven gated connections introduce tactile features. The touch branch estimates continuous changes at each fingertip. A classifier reads the final motion features to estimate the probability of contact. During touch integration, video prediction remains available while the video backbone stays frozen.</p>
+  </details>
+  <div class="prose">
+    <h3 id="motion-format">Motion Representation</h3>
+    <p>Four limb poses use nine numbers each. The pelvis contributes seven more. Together they form a 43D body reference. Ten finger closures complete the 53D signal. <a href="#alignment-objectives">Ego32</a> is a smaller training target derived from these recordings. The controller still receives the full motion reference.</p>
+  </div>
 <figure class="encoding-plate" id="five-point-encoding" aria-label="Anatomical targets and the 53-dimensional motion encoding">
   <div class="encoding-sheet">
     <div class="encoding-body">
@@ -243,12 +363,195 @@
       </dl>
     </div>
   </div>
-  <figcaption class="cap">Each cell represents one scalar in a 20 Hz motion sample. The five body targets guide whole-body tracking. The ten finger values describe the grasp.</figcaption>
+  <figcaption class="cap">Each cell represents one scalar in a 20 Hz motion sample. The five body targets guide whole-body tracking. Finger closure describes hand shape. Contact with an object requires separate evidence.</figcaption>
 </figure>
+  <div class="prose">
+    <p><strong>What stays fixed during a forecast?</strong> All five targets share the ground frame defined between the feet at the beginning of that forecast. We express horizontal pelvis motion and heading change relative to the starting pose. If the person steps forward 20 cm, that movement stays visible in the reference even as the feet move. At the next update we anchor the new forecast to the latest stance.</p>
+    <p><strong>How finger closure works.</strong> For each finger we measure how far its joints bend toward the palm and scale their combined bend against a reference fist. A value of 0 indicates an open finger and 1 indicates the reference bend. Both a two-finger gripper and a three-finger hand need a hardware-specific way to realize a grasp.</p>
+    <h3 id="touch-format">Tactile Representation</h3>
+    <p>Two fingers can close by the same amount while only one presses against the parcel. We keep the ten finger closures in the 53D motion signal and describe contact in a separate <strong>50D tactile signal</strong>. Each hand contributes five fingertips, each with five values.</p>
+  </div>
+  <figure class="hg-touch">
+    <div class="hg-touch-line"><span>2 hands</span><span>×</span><span>5 fingertips</span><span>×</span><span>5 channels</span><span>=</span><strong>50 values</strong></div>
+    <table class="hg-table hg-channels">
+      <thead><tr><th scope="col">Channel</th><th scope="col">Physical meaning per fingertip</th><th scope="col">Range</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">c</th><td>Contact probability. The training label is 1 when normal force exceeds 0.15 N.</td><td>[0, 1]</td></tr>
+        <tr><th scope="row">f<sub>log</sub></th><td>Log-compressed normal force, ln(1 + F / 1 N).</td><td>[0, 4.5]</td></tr>
+        <tr><th scope="row">u</th><td>Side-to-side center of pressure across the finger pad.</td><td>[−1, 1]</td></tr>
+        <tr><th scope="row">v</th><td>Center of pressure from the base of the pad (−1) to the tip (+1).</td><td>[−1, 1]</td></tr>
+        <tr><th scope="row">s</th><td>Share of pad area under pressure above 1 kPa.</td><td>[0, 1]</td></tr>
+      </tbody>
+    </table>
+    <figcaption class="cap">The two position channels use a force-weighted center. Without contact we set both to zero and exclude them from the position loss. See <a href="#pressure-format">how the pressure field becomes five values</a>.</figcaption>
+  </figure>
+  <div class="prose">
+    <p><strong>Two heads predict touch.</strong> With a tactile history, the model predicts changes from the most recent reading in log force, both pressure coordinates and spread. That gives 40 continuous values across ten fingers. A separate classifier reads the final motion features to estimate ten contact probabilities.</p>
+  </div>
+  <details class="hg-expand"><summary>How touch enters the model</summary>
+    <p>Each observed hand pair contributes 50 tactile values and 50 validity flags. A missing reading and a valid zero are different inputs. Small projection networks map these inputs into the model. Seven gated connections introduce tactile features with zero-initialized output projections, preserving the starting model’s predictions when the connections are added.</p>
+    <p>The continuous tactile objective gives log force 1.5 times the weight of each other channel. The two center coordinates contribute only for fingers in contact. The ten probabilities use a separate binary cross-entropy objective.</p>
+  </details>
+  <div class="prose">
+    <h3 id="visual-alignment">Visual Representation Alignment</h3>
+    <p><strong>What changes when a robot takes over?</strong> A glove becomes a gripper, and the camera moves with a different body. Yet the position of the parcel relative to the wrist and the way its label turns still matter. We address this gap in the camera setup, the features learned during training and the feedback used during execution.</p>
+  </div>
+  <figure class="ha-examples">
+    <div class="ha-pictures">
+      <div><img src="assets/media/study/human.jpg" width="768" height="600" loading="lazy" alt="A gloved hand turns a green parcel on the sorting table."><span>Human · first-person view</span></div>
+      <div><img src="assets/media/study/robot.jpg" width="768" height="600" loading="lazy" alt="An external camera shows a G1 gripper turning a green parcel."><span>G1 · external view</span></div>
+    </div>
+    <figcaption class="cap">Two recordings of the same task. The external view on the right shows the G1’s behavior. Its onboard camera supplies the policy input. <a href="#parcel-recordings">Compare both recordings ↓</a></figcaption>
+  </figure>
+  <div class="prose">
+    <p><strong>Match the viewpoint.</strong> We matched the G1’s onboard camera setup to the skill suit’s first-person view as closely as the hardware allowed. This makes the work surface and the area where the hands meet the parcel appear in similar parts of the image. Hand shape and occlusion still differ.</p>
+    <p><strong>Align visual features with the task.</strong> We kept the Wan encoder and decoder and trained the shared Cosmos features with two additional signals from human recordings. V-JEPA supervises the visual content of each region. Ego32 links the observed scene to the movement that follows.</p>
+  </div>
+  <figure id="alignment-diagram" class="architecture-figure hg-architecture ha-figure" aria-labelledby="ha-cap">
+    <div class="hf-frame ha-frame" data-ha-stage="training" data-ha-focus="both">
+      <div class="hf-toolbar">
+        <div class="hf-buttons" role="group" aria-label="Visual alignment stage">
+          <button type="button" class="hf-button" data-ha-mode="training" aria-pressed="true">Training</button>
+          <button type="button" class="hf-button" data-ha-mode="inference" aria-pressed="false">Inference</button>
+        </div>
+        <span class="ha-stage-note" data-ha-note>Joint pretraining</span>
+      </div>
+      <svg class="ha-svg" viewBox="0 0 860 396" width="860" height="396" role="img" aria-labelledby="ha-title ha-description">
+        <title id="ha-title">Visual alignment during training</title>
+        <desc id="ha-description">A frozen Wan encoder and the shared Cosmos model predict video and motion. Frozen V-JEPA targets and relative human motion supervise two readouts of the same historical visual features.</desc>
+        <defs><marker id="ha-ink" markerWidth="6" markerHeight="6" orient="auto" viewBox="0 0 8 8" refX="7.5" refY="4"><path d="M0 0L8 4 0 8Z" fill="#626964"/></marker><marker id="ha-green" markerWidth="6" markerHeight="6" orient="auto" viewBox="0 0 8 8" refX="7.5" refY="4"><path d="M0 0L8 4 0 8Z" fill="#467a58"/></marker><marker id="ha-orange" markerWidth="6" markerHeight="6" orient="auto" viewBox="0 0 8 8" refX="7.5" refY="4"><path d="M0 0L8 4 0 8Z" fill="#b4663d"/></marker><marker id="ha-violet" markerWidth="6" markerHeight="6" orient="auto" viewBox="0 0 8 8" refX="7.5" refY="4"><path d="M0 0L8 4 0 8Z" fill="#775796"/></marker></defs>
+        <g class="ha-stem">
+          <g class="ha-node ha-video" transform="translate(320 14)"><rect width="220" height="58" rx="6"/><text x="110" y="24">Five recent frames</text><text x="110" y="44" class="ha-small">Observed RGB</text></g>
+          <path class="ha-line ha-green " d="M430 72V104" marker-end="url(#ha-green)"/>
+          <g class="ha-node ha-video" transform="translate(320 105)"><rect width="220" height="58" rx="6"/><text x="110" y="24">Wan 2.1 VAE</text><text x="110" y="44" class="ha-small">Frozen encoder</text></g>
+          <path class="ha-line ha-green" d="M430 163V191" marker-end="url(#ha-green)"/>
+          <rect x="313" y="192" width="220" height="58" rx="6" fill="#f6f2fa" stroke="#bca8d1"/>
+          <rect x="316" y="196" width="220" height="58" rx="6" fill="#f6f2fa" stroke="#bca8d1"/>
+          <g class="ha-node ha-dit" transform="translate(320 200)"><rect width="220" height="58" rx="6"/><text x="110" y="24">Cosmos 2B DiT</text><text x="110" y="44" class="ha-small">Shared Transformer</text></g>
+        </g>
+        <g data-ha-only="training">
+          <path class="ha-line ha-violet " d="M430 258V325" marker-end="url(#ha-violet)"/>
+
+            <g class="ha-node ha-dit" transform="translate(320 326)"><rect width="220" height="58" rx="6"/><text x="110" y="24">Video + motion</text><text x="110" y="44" class="ha-small">Flow and velocity losses</text></g>
+          <g class="ha-branch" data-branch="visual">
+            <path class="ha-line ha-green " d="M320 43H272" marker-end="url(#ha-green)"/>
+            <g class="ha-node ha-video" transform="translate(15 14)"><rect width="256" height="58" rx="6"/><text x="128" y="24">V-JEPA 2.1 ViT-L</text><text x="128" y="44" class="ha-small">Frozen visual teacher</text></g>
+            <path class="ha-line ha-green " d="M143 72V102Q143 110 135 110H80Q72 110 72 118V199" marker-end="url(#ha-green)"/>
+            <g class="ha-node ha-video" transform="translate(4 200)"><rect width="136" height="58" rx="6"/><text x="68" y="24">Teacher tokens</text><text x="68" y="44" class="ha-small">Fixed targets</text></g>
+            <path class="ha-line ha-violet " d="M320 229H293" marker-end="url(#ha-violet)"/>
+            <g class="ha-node ha-dit" transform="translate(154 200)"><rect width="138" height="58" rx="6"/><text x="69" y="24">Projection</text><text x="69" y="44" class="ha-small">Visual tokens</text></g>
+            <path class="ha-line ha-green " d="M72 258V325" marker-end="url(#ha-green)"/>
+            <path class="ha-line ha-violet " d="M223 258V325" marker-end="url(#ha-violet)"/>
+            <g class="ha-node ha-loss-v" transform="translate(15 326)"><rect width="266" height="58" rx="6"/><text x="133" y="24">Visual alignment</text><text x="133" y="44" class="ha-small">Local cosine distance</text></g>
+          </g>
+          <g class="ha-branch" data-branch="motion">
+            <g class="ha-node ha-motion" transform="translate(589 14)"><rect width="256" height="58" rx="6"/><text x="128" y="24">Recorded future motion</text><text x="128" y="44" class="ha-small">Human demonstration · 53D</text></g>
+            <path class="ha-line ha-orange " d="M717 72V102Q717 110 725 110H780Q788 110 788 118V199" marker-end="url(#ha-orange)"/>
+            <g class="ha-node ha-motion" transform="translate(720 200)"><rect width="136" height="58" rx="6"/><text x="68" y="24">Ego32 encoder</text><text x="68" y="44" class="ha-small">Relative motion</text></g>
+            <path class="ha-line ha-violet " d="M540 229H567" marker-end="url(#ha-violet)"/>
+            <g class="ha-node ha-dit" transform="translate(568 200)"><rect width="138" height="58" rx="6"/><text x="69" y="24">Visual readout</text><text x="69" y="44" class="ha-small">Clip embedding</text></g>
+            <path class="ha-line ha-violet " d="M637 258V325" marker-end="url(#ha-violet)"/>
+            <path class="ha-line ha-orange " d="M788 258V325" marker-end="url(#ha-orange)"/>
+            <g class="ha-node ha-loss-m" transform="translate(579 326)"><rect width="266" height="58" rx="6"/><text x="133" y="24">Motion alignment</text><text x="133" y="44" class="ha-small">Symmetric InfoNCE</text></g>
+          </g>
+        </g>
+        <g data-ha-only="inference">
+          <g class="ha-node ha-base" transform="translate(15 105)"><rect width="250" height="58" rx="6"/><text x="125" y="24">Task instruction</text><text x="125" y="44" class="ha-small">Cosmos-Reason1-7B</text></g>
+          <path class="ha-line ha-ink " d="M265 134H283Q291 134 291 142V207Q291 215 299 215H319" marker-end="url(#ha-ink)"/>
+          <g class="ha-node ha-motion" transform="translate(595 105)"><rect width="250" height="58" rx="6"/><text x="125" y="24">Measured state</text><text x="125" y="44" class="ha-small">Current pose · 53D</text></g>
+          <path class="ha-line ha-orange " d="M595 134H573Q565 134 565 142V207Q565 215 557 215H541" marker-end="url(#ha-orange)"/>
+          <g class="ha-branch" data-branch="visual">
+            <path class="ha-line ha-green " d="M320 242H266" marker-end="url(#ha-green)"/>
+            <g class="ha-node ha-video" transform="translate(15 213)"><rect width="250" height="58" rx="6"/><text x="125" y="24">Future video latents</text><text x="125" y="44" class="ha-small">Predicted by the DiT</text></g>
+            <path class="ha-line ha-green ha-dash" d="M140 271V325" marker-end="url(#ha-green)"/>
+            <g class="ha-node ha-video" transform="translate(15 326)"><rect width="250" height="58" rx="6"/><text x="125" y="24">Wan 2.1 decoder</text><text x="125" y="44" class="ha-small">Optional RGB forecast</text></g>
+          </g>
+          <g class="ha-branch" data-branch="motion">
+            <path class="ha-line ha-orange " d="M540 242H594" marker-end="url(#ha-orange)"/>
+            <g class="ha-node ha-motion" transform="translate(595 213)"><rect width="250" height="58" rx="6"/><text x="125" y="24">53D motion reference</text><text x="125" y="44" class="ha-small">Body and finger targets</text></g>
+            <path class="ha-line ha-orange " d="M720 271V325" marker-end="url(#ha-orange)"/>
+            <g class="ha-node ha-motion" transform="translate(595 326)"><rect width="250" height="58" rx="6"/><text x="125" y="24">Robot control</text><text x="125" y="44" class="ha-small">RobotGPT + hand mapping</text></g>
+          </g>
+          <text class="ha-note" x="430" y="325">Only motion goes</text>
+          <text class="ha-note" x="430" y="345">to the controller.</text>
+        </g>
+      </svg>
+      <div class="ha-mobile">
+        <div class="ha-mobile-stem">
+          <div class="ha-video"><b>Five camera frames</b><span>Frozen Wan 2.1 encoder</span></div>
+          <div class="ha-dit"><b>Cosmos 2B DiT</b><span data-ha-only="training">Predict video and motion</span><span data-ha-only="inference">Instruction + body state</span></div>
+        </div>
+        <div class="ha-mobile-routes" data-ha-only="training">
+          <div class="ha-video ha-branch" data-branch="visual"><b>Visual alignment</b><span>Projected history features</span><i>↕</i><span>Frozen V-JEPA<br>Same frames</span><em>Cosine distance</em></div>
+          <div class="ha-motion ha-branch" data-branch="motion"><b>Motion alignment</b><span>Visual readout of the clip</span><i>↕</i><span>Ego32 encoder<br>Human motion</span><em>Symmetric InfoNCE</em></div>
+        </div>
+        <div class="ha-mobile-routes" data-ha-only="inference">
+          <div class="ha-video ha-branch" data-branch="visual"><b>Video latents</b><i>↓</i><span>Wan decoder</span><em>Optional RGB</em></div>
+          <div class="ha-motion ha-branch" data-branch="motion"><b>53D motion</b><i>↓</i><span>RobotGPT + hand mapping</span><em>Robot control</em></div>
+        </div>
+      </div>
+      <div class="hf-timeline ha-tabs" role="group" aria-label="Highlight a path in the visual alignment diagram">
+        <button type="button" data-ha-trace="both" aria-pressed="true"><span class="hf-phase-number">01</span><span>Overview</span></button>
+        <button type="button" data-ha-trace="visual" aria-pressed="false"><span class="hf-phase-number">02</span><span>V-JEPA teacher</span></button>
+        <button type="button" data-ha-trace="motion" aria-pressed="false"><span class="hf-phase-number">03</span><span>Ego32 motion</span></button>
+      </div>
+      <p class="hf-detail" aria-live="polite" aria-atomic="true" data-ha-detail>Both losses update the same Cosmos visual features. The frozen teacher and recorded motion supply targets only during training.</p>
+    </div>
+    <figcaption class="cap" id="ha-cap">During joint video and motion training, both losses supervise the visual features. Switch to Inference to see how the robot runs without either auxiliary branch.</figcaption>
+  </figure>
+  <div class="prose">
+    <p><strong>Visual supervision.</strong> A frozen <a href="#ref-jepa">V-JEPA 2.1</a> teacher sees the same camera history as the Wan encoder. Following <a href="#ref-repa">REPA</a>, we align projected Cosmos features with the teacher’s local features across space and time.</p>
+    <p><strong>Motion supervision.</strong> Two views of a parcel may look almost identical just before a lift or a turn. Ego32 pairs the visual history with the relative wrist, finger and torso motion that follows, giving the model an action-related training signal.</p>
+  </div>
+  <details class="hg-expand" id="alignment-objectives">
+    <summary>How the two training signals work</summary>
+    <p><strong>Local visual features.</strong> We pool the two sets of tokens over corresponding regions and time intervals, project Cosmos features into the teacher’s feature space and minimize cosine distance between corresponding features. Gradients update the projection and the shared Transformer. The teacher and Wan VAE stay frozen.</p>
+    <p><strong>Relative motion.</strong> We derive 32 values from each 53D motion sample relative to the last observed pose. They describe planar wrist displacements (4), wrist rotations (12), finger closure changes (10) and torso and pelvis motion (6). A motion encoder embeds the sequence. A separate readout pools historical visual tokens into a clip embedding.</p>
+    <p><strong>Matching clips to actions.</strong> Symmetric InfoNCE trains each clip to identify its corresponding movement and each movement to identify the clip. We draw negatives from different recordings within the same dataset. Future motion supplies the target for the motion encoder. The visual readout uses the observed history.</p>
+    <div class="hg-math" aria-label="Total loss equals the base loss plus weighted visual and motion alignment losses">L = L<sub>base</sub> + λ<sub>v</sub> L<sub>visual</sub> + λ<sub>e</sub> L<sub>Ego32</sub></div>
+    <p>The base objective combines video and motion flow matching with a velocity term. The two auxiliary losses provide supervision during joint pretraining. At inference the G1 uses the trained features directly. It runs neither the V-JEPA teacher nor the Ego32 encoder.</p>
+  </details>
+  <div class="prose">
+    <h3 id="configs">Training Strategy</h3>
+    <p>We first train vision and motion for <strong>31,000 steps</strong>. The resulting model initializes a further <strong>20,000 steps</strong> of fingertip training. The video denoising experiment evaluates the first checkpoint. The fingertip forecasts use the model after touch integration.</p>
+  </div>
+  <figure class="hg-schedule" aria-label="51,000 pretraining steps. The first 31,000 train vision and motion. The last 20,000 introduce touch.">
+    <div class="hg-track"><span>Vision and motion <b>31k</b></span><span>Touch integration <b>20k</b></span></div>
+    <div class="hg-duration" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hg-scale" aria-hidden="true"><span>0</span><span>31k</span><span>51k steps</span></div>
+  </figure>
+  <ol class="hg-training" aria-label="Four stages of HumanGPT pretraining">
+    <li><span>1,000 steps</span><div><strong>Stage 1a · Motion warm-up</strong><p>We freeze the pretrained Transformer and train the state projection and motion input and output layers using motion flow matching and a velocity term.</p></div></li>
+    <li id="joint-pretraining"><span>30,000 steps</span><div><strong>Stage 1b · Joint video and motion training</strong><p>We unfreeze the shared Transformer and train it with the motion layers. Video and motion flow matching supervise both predictions. A velocity term constrains the change between consecutive motion samples.</p>
+      <p class="ha-stage-align"><a href="#visual-alignment">V-JEPA and Ego32</a> provide auxiliary visual and motion supervision during joint pretraining. The <a href="#ablation">video denoising experiment</a> uses the moving-average checkpoint from the end of this stage.</p>
+    </div></li>
+    <li><span>2,000 steps</span><div><strong>Stage A · Tactile warm-up</strong><p>We start from the averaged vision and motion weights and freeze the backbone and motion layers. We train only the tactile projections, seven gated connections and contact classifier on windows with valid touch throughout. Motion errors still provide a training signal for the new connections.</p></div></li>
+    <li><span>18,000 steps</span><div><strong>Stage B · Motion and touch adaptation</strong><p>The video backbone stays frozen. We update the motion layers at a lower learning rate alongside the tactile modules and stream-specific LoRA adapters. We sample 80% of training windows from sources with fingertip labels and 20% from sources without them. Unlabeled windows contribute only to motion learning.</p></div></li>
+  </ol>
+  <div class="prose"><p>One 2B pretraining run took about 10 hours on four nodes equipped with RTX PRO 6000 GPUs. The <a href="#dataset-composition">corpus breakdown</a> reports recording hours. The sampling percentages above describe how we construct batches during touch adaptation.</p></div>
+  <details class="hg-expand">
+    <summary>Flow matching and independent noise levels</summary>
+    <p>For each continuous stream, we mix a clean target <i>x</i> with Gaussian noise <i>ε</i>. We sample noise levels independently for video, motion and continuous touch, with shifted times for video and uniform times for motion and touch. Within a tactile sequence, neighboring frames have correlated noise with an AR(1) coefficient of 0.85.</p>
+    <div class="hg-math">x<sub>τ</sub> = (1 − τ)x + τε &nbsp;&nbsp;&nbsp; u* = ε − x</div>
+    <p>In this <a href="#ref-flow">straight-line flow matching</a> objective, the model predicts a direction in feature space. Training minimizes squared error against <i>u*</i> on valid targets. Inference integrates from noise toward data. The motion objective also encourages smooth physical movement across successive 20 Hz samples.</p>
+    <p>Clean conditions, such as the future video in inverse dynamics, receive no flow loss. During the two tactile stages, the model can still forecast video. We apply motion and tactile objectives without a video flow loss. Contact probabilities use binary cross-entropy.</p>
+  </details>
+  <details class="hg-expand"><summary>Training settings and missing sensor inputs</summary>
+    <p>We used AdamW, a global batch size of 16 and an exponential moving average with decay 0.999. In the final 18,000 steps, the motion layers and stream-specific LoRA adapters used a learning rate of 1.5 × 10<sup>−5</sup>. Adapter rank and alpha were both 32, with dropout 0.05.</p>
+    <p>We removed tactile history in 15% of tactile warm-up samples and 25% during joint adaptation. Among the examples that kept tactile history, 80% retained all five fingers, 10% kept the three fingers corresponding to a Dex3-1 hand and 10% retained only contact and force. These percentages describe simulated sensor layouts. The <a href="#dataset-composition">data breakdown</a> reports recording hours.</p>
+    <p>During adaptation, unlabeled windows contribute no tactile loss. When touch is available, the objective weights motion flow by 2, motion velocity by 0.05, tactile flow by 1 and contact classification by 0.35. Extra finger-closure supervision has weight 0.50 at tactile warm-up and 0.35 during joint adaptation.</p>
+  </details>
+  <div class="prose">
+    <h3 id="online">Closed-Loop Control</h3>
+    <p><strong>HumanGPT updates the plan.</strong> The model predicts 32 motion samples spaced 50 ms apart. This 20 Hz spacing describes the trajectory. Replanning runs asynchronously. While one segment executes, new onboard images and measured body state inform the next forecast. The next wrist target can follow a parcel that has shifted.</p>
+    <p><strong>RobotGPT tracks the body.</strong> The controller compares the five target poses with the measured poses and adjusts joint commands within the robot’s limits. A fresh camera observation updates the next plan, while body feedback corrects the motion already in progress.</p>
+    <p><strong>Hand control during parcel feeding.</strong> We map the ten predicted finger closures to the available fingers on each hand. Grasp-phase rules control when to close and release. This separates the hand shape implied by human motion from the timing and hardware commands used on the G1.</p>
+    <p id="tactile-pilot"><strong>Fingertip feedback.</strong> A separate hardware pilot fed measured contact back into HumanGPT using the same normalized fingertip representation for human and robot hands. The parcel and WAIC demonstrations used camera images and body state for replanning, with touch disabled.</p>
+  </div>
 </section>
 <section class="block" id="data">
   <div class="prose"><h2>Data</h2>
-    <p>We built <strong>EgoManip-VMT</strong>, a trimodal dataset of human whole-body manipulation, to train HumanGPT. It brings together <strong>first-person vision, whole-body motion and touch at both hands</strong> from five open datasets and recordings collected with our HALO 1S skill suit.</p>
+  <p><strong>EgoManip-VMT brings together 2,683.5 hours of multimodal human data.</strong> Five public datasets contribute 2,183.5 hours and HALO 1S contributes 500 hours. The available signals vary by source. Task-specific fine-tuning uses additional human demonstrations.</p>
   </div>
 <figure class="corpus-figure" id="dataset-composition">
   <div class="corpus-inner">
@@ -261,10 +564,9 @@
   </div>
   <figcaption class="cap">Each slice represents a source’s share of the total recording time. Three open sources supply generated touch and two supply native tactile data. The Gen-HumanWholeBody clips below illustrate synthesis and are excluded from the hour count.</figcaption>
 </figure>
-
-  <div class="prose" id="synthetic">
-    <h3 id="open-data">From egocentric video to trimodal training data</h3>
-    <p>We designed a synthesis pipeline that turns first-person manipulation videos into training sequences for HumanGPT. Each source frame supplies the visual observation. Two branches recover the missing signals at its timestamp: the pose of the operator’s body and hands, and the contact between the hands and the object. The model can then learn how motion, vision and touch evolve together.</p>
+<div class="prose">
+  <h3 id="open-data">How we recover missing signals</h3>
+  <p>One video can yield two complementary estimates. Body reconstruction describes how a person moves. Hand reconstruction estimates where contact occurs. Both use the source video’s timeline, which lets us inspect the same moment in the two galleries.</p>
     <h4 id="motion-synthesis">Whole-body motion synthesis</h4>
     <p>The camera follows the wearer’s head while much of the body stays outside its field of view. We estimate the head’s path relative to the floor, use it to infer torso posture and gait, then refine the arms and fingers wherever the hands are visible.</p>
   </div>
@@ -275,7 +577,10 @@
         <div class="method-io method-output"><span>Output</span><strong>52-joint SMPL-H<a class="method-cite" href="#ref-smplh" aria-label="Reference 9, SMPL-H">[9]</a> poses and a world-space trajectory at 30 fps</strong></div>
       </div>
       <figcaption class="cap">The head path anchors the reconstruction to the floor. Visible hands constrain the reach, while the body model estimates movement outside the camera view.</figcaption>
-    </figure>
+</figure>
+<div class="prose">
+  <p>The reconstruction is an intermediate step. We extract the four limb poses and root motion, align them on a 20 Hz timeline and add ten finger closures. The resulting 53D reference represents the movement every 50 milliseconds.</p>
+</div>
   <div id="data-examples">
   <div class="motion-gallery" id="motion-recordings" role="group" aria-labelledby="motion-gallery-title">
     <div class="motion-gallery-head"><h5 id="motion-gallery-title">Whole-body motion across four tasks</h5>
@@ -304,13 +609,13 @@
   </div>
   <div class="prose">
     <h4 id="tactile-synthesis">Tactile synthesis</h4>
-    <p>A closed hand can be holding an object or hovering just above it. To estimate contact, we combine the local RGB view with the shape of the hand. The resulting pressure field describes which parts of the palm and fingers bear the load and how that load changes through the interaction.</p>
+    <p>A closed hand can be holding an object or hovering just above it. To estimate contact, we combine the local RGB view with the shape of the hand. The visualizations show pressure on a hand mesh. The five-fingertip representation uses only the finger pads.</p>
   </div>
 <figure class="method-flow touch-flow" aria-label="Tactile synthesis pipeline">
       <div class="method-sheet">
 
         <ol class="method-steps"><li><div class="method-node">Egocentric RGB video</div><div class="method-detail">A single first-person camera records the hands interacting with objects.</div></li><li><div class="method-node">ACE hand meshes<a class="method-cite" href="#ref-ace" aria-label="Reference 10, ACE-Ego-Hand">[10]</a></div><div class="method-detail">Fit a 3D mesh to each hand over time and extract the corresponding image crops.</div></li><li><div class="method-node">Frozen HOPE<a class="method-cite" href="#ref-hope" aria-label="Reference 11, HOPE">[11]</a></div><div class="method-detail">Combine the crops and mesh geometry to estimate contact and normal pressure at 778 vertices on each hand.</div></li><li><div class="method-node">Smoothing &amp; contact filtering</div><div class="method-detail">Smooth the pressure estimates, mask unreliable contact and integrate pressure over surface area to estimate force.</div></li></ol>
-        <div class="method-io method-output"><span>Output</span><strong>Per-vertex pressure (kPa) and contact force per hand (N)</strong></div>
+        <div class="method-io method-output"><span>Output</span><strong>Estimated hand pressure (kPa) and normal force (N)</strong></div>
       </div>
       <figcaption class="cap">All four sources use the same frozen pressure model. The heatmaps and force curves below are estimates derived from video.</figcaption>
     </figure>
@@ -338,6 +643,25 @@
     </div>
     <p class="cap">In each 10-second recording, the heatmaps locate pressure on the two hands. The curves below show how their estimated contact forces change during manipulation.</p>
   </div>
+<div class="prose">
+  <h4 id="pressure-format">From a pressure field to five fingertips</h4>
+  <p>The pressure model estimates contact across the whole hand mesh. For fingertip training we use only the regions on the five finger pads. Each hand has <strong>190 pressure cells</strong> in this layout. Each cell has a location on its finger pad, a surface area and a pressure value. The palm is excluded.</p>
+</div>
+<figure class="hg-pressure">
+  <div class="hg-pressure-flow">
+    <div><b>2 × 190</b><span>Pressure cells<br>per frame</span></div><i aria-hidden="true">→</i>
+    <div><b>2 × 5</b><span>Finger pads<br>with local coordinates</span></div><i aria-hidden="true">→</i>
+    <div><b>2 × 5 × 5</b><span>Contact, force,<br>center and spread</span></div>
+  </div>
+  <figcaption class="cap">The thumb has 39 valid cells. The index, middle, ring and little fingers have 37, 37, 40 and 37. We aggregate the cells separately for each finger before pretraining.</figcaption>
+</figure>
+<details class="hg-expand">
+  <summary>How we compute the five channels</summary>
+  <p>For a valid hand, we multiply each pressure <i>P</i> in kPa by 1,000 and by the cell area <i>A</i> in m². Summing over the finger pad gives its normal force in newtons.</p>
+  <div class="hg-math">F<sub>finger</sub> = 1,000 ∑<sub>i</sub> P<sub>i</sub> A<sub>i</sub></div>
+  <p>The normal force determines the contact label and the compressed force value. Force-weighted cell coordinates give the center of pressure. The fraction of the pad area above 1 kPa gives spread. We track validity separately for each hand so missing measurements do not become examples of zero contact.</p>
+  <p>The same <a href="#touch-format">five values per finger</a> can describe a glove measurement or an estimate from video. Their physical units and layout agree, while the source of supervision differs.</p>
+</details>
   <div class="prose">
     <h3 id="skill-suit">Recording motion, vision and touch with HALO 1S</h3>
     <p>With HALO 1S, a person can handle an object while wearing the instruments that record the interaction. The head-mounted cameras follow the wearer’s view, inertial sensors track the moving body, and tactile gloves measure contact at the hands.</p>
@@ -348,78 +672,120 @@
       <img src="assets/media/phi/data/halo-1s-equipment.svg" width="800" height="500" loading="lazy" alt="HALO 1S head-mounted cameras record first-person RGB. The inertial suit tracks the torso, arms and legs. The gloves track hand motion and measure finger and palm contact.">
     </picture>
   </figure>
-  <figure class="hg-media halo-chair">
-    <video controls muted playsinline preload="none" width="2464" height="1188" src="assets/media/phi/data/halo-chair.mp4" poster="assets/media/phi/data/halo-chair.jpg" aria-label="A person pushes a chair with both hands while the skill suit records vision, motion and glove contact"></video>
-    <figcaption class="cap"><strong>Bimanual chair pushing.</strong> As the wearer pushes the chair, the head-mounted camera records its motion, the suit tracks the change in posture and the gloves register contact at both hands. The tactile panels show calibrated glove readings in ADC units.</figcaption>
+  <figure class="hg-media">
+    <div class="media has-video"><video id="main-demo"  muted controls playsinline preload="none" aria-label="A person handles a bottle, with body tracking, first-person vision and hand-contact readings" poster="assets/media/phi/humangpt-bottle-streams.jpg" src="assets/media/phi/humangpt-bottle-streams.mp4"></video></div>
+    <figcaption class="cap">The head camera, body tracker and gloves capture the same bottle-handling episode. The glove readings show how contact changes during the grasp.</figcaption>
   </figure>
 </section>
 <section class="block" id="experiments">
-  <div class="prose"><h2>Results</h2></div>
-  <section aria-labelledby="chair"><div class="prose"><h3 id="chair">Chair pushing</h3></div></section>
+  <div class="prose">
+    <h2>Results</h2>
+    <p><strong>What can a humanoid learn from human demonstrations alone?</strong> We evaluated HumanGPT 2B with the Wan 2.1 VAE and visual features trained with V-JEPA and Ego32 supervision. We first examine motion and touch forecasts on human recordings, then show how the G1 uses the learned motion reference for parcel feeding and object handling at WAIC.</p>
+    <h3 id="ablation">Does forecasting the view help predict motion?</h3>
+    <p>With four motion denoising steps, leaving future video latents as noise gave a 53D motion MAE of 0.433. Two video denoising steps reduced it to 0.390, a <strong>9.9% relative reduction in offline motion error</strong>. Both runs used the same observed images and the same visual alignment training.</p>
+  </div>
+  <figure class="hg-ablate">
+    <table class="hg-table">
+      <caption>Offline motion errors · lower is better</caption>
+      <thead><tr><th scope="col">Metric</th><th scope="col">0 video steps</th><th scope="col">2 video steps</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">53D motion MAE</th><td>0.433</td><td><strong>0.390</strong></td></tr>
+        <tr><th scope="row">Left wrist L2</th><td>10.5 cm</td><td><strong>8.9 cm</strong></td></tr>
+        <tr><th scope="row">Right wrist L2</th><td>12.3 cm</td><td><strong>10.8 cm</strong></td></tr>
+        <tr><th scope="row">Left sole L2</th><td>7.8 cm</td><td><strong>7.1 cm</strong></td></tr>
+        <tr><th scope="row">Right sole L2</th><td>7.5 cm</td><td><strong>6.9 cm</strong></td></tr>
+        <tr><th scope="row">Pelvis height error</th><td>2.59 cm</td><td><strong>1.91 cm</strong></td></tr>
+        <tr><th scope="row">Finger closure MAE</th><td>0.079</td><td><strong>0.069</strong></td></tr>
+      </tbody>
+    </table>
+    <figcaption class="cap">We evaluated eight held-out windows from each of eight sources, 64 windows in total. Both settings use the same 30k EMA checkpoint before touch integration, with matching observation history, body state, instruction and random seed. This comparison varies video denoising at inference. It does not measure the separate effects of V-JEPA or Ego32.</figcaption>
+  </figure>
+  <details class="hg-expand"><summary>How to read the motion errors</summary><p>53D MAE averages absolute differences across the motion representation. Wrist and sole L2 measure three-dimensional position error in centimeters. Finger MAE measures absolute error in normalized closure across the ten fingers, where 0 is open and 1 is the reference fist. Hardware task success is measured separately.</p></details>
+  <div class="prose">
+    <h3 id="contact-results">Predicting fingertip contact</h3>
+    <p><strong>Read the two views on the left.</strong> The upper panel shows the recorded first-person video. During the future rollout, the lower panel shows the Cosmos 2B RGB prediction decoded with the Wan VAE.</p>
+    <p>When does the grip relax? Which hand bears the load? The center panels compare reference and predicted fingertip contact. The dot marks the center of pressure, the ring shows spread and the colors indicate normal force.</p>
+  </div>
+  <figure class="hg-reel">
+    <div class="hg-select" role="group" aria-label="Choose a tactile prediction clip">
+      <button type="button" data-film="reel" aria-pressed="true" aria-controls="fingertip-player">All five tasks</button>
+      <button type="button" data-film="task-1" aria-pressed="false" aria-controls="fingertip-player">Shelf release</button>
+      <button type="button" data-film="task-2" aria-pressed="false" aria-controls="fingertip-player">Blocks</button>
+      <button type="button" data-film="task-3" aria-pressed="false" aria-controls="fingertip-player">Scissors</button>
+      <button type="button" data-film="task-4" aria-pressed="false" aria-controls="fingertip-player">Bench work</button>
+      <button type="button" data-film="task-5" aria-pressed="false" aria-controls="fingertip-player">Wall tool</button>
+    </div>
+    <video id="fingertip-player" controls muted playsinline preload="none" src="assets/media/study/reel.mp4" poster="assets/media/study/reel.jpg" aria-label="Five fingertip prediction tasks"></video>
+    <figcaption aria-live="polite"><strong id="film-title">Five tasks in 20 seconds</strong><span id="film-note">Each clip pairs a recorded view with a forecast. Follow the white reference and green predicted force curves for each hand.</span></figcaption>
+    <div class="hg-film-legend"><span><i></i>Reference</span><span><i></i>Five-finger prediction</span><span><i></i>Dex3-1 projection</span><a href="assets/media/study/reel.mp4" id="film-file" target="_blank" rel="noopener">Open video ↗</a></div>
+  </figure>
+  <div class="prose"><p>These five tasks and their compilation show offline forecasts on human recordings. The reference touch signals in these examples are <a href="#tactile-synthesis">estimated from video</a>. The three-finger display illustrates how the outputs map to a Dex3-1 hand. We tested measured contact in a separate <a href="#tactile-pilot">hardware pilot</a>.</p></div>
   <section aria-labelledby="parcel">
     <div class="prose">
-      <h3 id="parcel">Parcel feeding</h3>
-      <p>Parcel feeding begins with a person wearing the skill suit. As the wearer picks up, turns and pushes parcels, the suit records the movement together with a first-person view of the work surface. These recordings provide training examples for HumanGPT. The model takes the recent interaction as input and learns to predict what the wearer does next.</p>
-      <p>On the Unitree humanoid, HumanGPT predicts the next motion and RobotGPT maps its five-point reference to the robot’s body. The Unitree runs below show both hand configurations. The three fingers of Dex3 and the two fingers of Dex1-1 grasp, turn and push parcels at the same feeding table.</p>
+      <h3 id="parcel">Parcel feeding on Unitree G1</h3>
+      <p><strong>About 50 human demonstrations and zero robot demonstrations.</strong> People wore a sensor suit to demonstrate how to pick up a parcel, turn the label face up and push it out. For this task we trained LoRA adapters in the shared Transformer and updated the motion input and output layers.</p>
+      <p>On the G1, HumanGPT replans from the onboard camera and measured body state. RobotGPT tracks the five body targets. We map the ten finger closures to each hand and use grasp-phase rules for closing and releasing the parcel. The <a href="#video">opening film</a> shows Dex3 at 0:17 and Dex1-1 at 0:32.</p>
     </div>
-    <figure class="hg-media">
-      <div class="media has-video"><video id="parcel-film" tabindex="0" controls muted playsinline preload="metadata" src="assets/media/phi/parcel-humangpt.mp4?v=muted2" poster="assets/media/phi/parcel-humangpt.jpg" aria-label="Parcel feeding from skill-suit capture to Unitree deployment with Dex3 and Dex1-1 grippers"><track kind="captions" src="assets/media/phi/parcel-humangpt.vtt?v=muted2" srclang="en" label="English"></video></div>
-      <figcaption class="cap">The film opens in the wearer’s first-person view, then illustrates the HumanGPT training target. The last two chapters show the Dex3 and Dex1-1 grippers at work.</figcaption>
-      <nav class="chapters" aria-label="Parcel feeding chapters">
-        <a href="assets/media/phi/parcel-humangpt.mp4?v=muted2#t=0" data-start="0"><time>0:00</time> Skill-suit data collection</a>
-        <a href="assets/media/phi/parcel-humangpt.mp4?v=muted2#t=10" data-start="10"><time>0:10</time> Training HumanGPT</a>
-        <a href="assets/media/phi/parcel-humangpt.mp4?v=muted2#t=17" data-start="17"><time>0:17</time> Dex3 · Three fingers</a>
-        <a href="assets/media/phi/parcel-humangpt.mp4?v=muted2#t=32" data-start="32"><time>0:32</time> Dex1-1 · Two fingers</a>
-      </nav>
-    </figure>
-        <div class="prose" id="system-results"><p><strong>With Dex1-1, the team reported 90% success at an average of three seconds per parcel.</strong> That is a gain of 10 percentage points and one second less per parcel relative to Dex3. The comparison covers the hand and control policy together in the deployed feeding system.</p></div>
-        <table class="system-table"><caption>Parcel-feeding performance at operating speed</caption><thead><tr><th scope="col">Configuration</th><th scope="col">Success rate</th><th scope="col">Average cycle time</th></tr></thead><tbody><tr><th scope="row">Dex3</th><td>80%</td><td>4 s/parcel</td></tr><tr><th scope="row">Dex1-1</th><td><strong>90%</strong></td><td><strong>3 s/parcel</strong></td></tr></tbody></table>
+    <details class="hg-expand" id="parcel-recordings"><summary>Compare human and G1 parcel turns</summary>
+  <figure id="parcel-pair" class="hg-compare">
+    <div class="hg-pair">
+      <div class="hg-clip"><strong>Human demonstration</strong><video playsinline muted preload="none" poster="assets/media/study/human.jpg" src="assets/media/study/human.mp4" aria-label="First-person view of a person in gloves turning a green parcel"></video></div>
+      <div class="hg-clip hg-ref"><strong>Five shared targets</strong><img src="assets/media/phi/five-point-encoding.svg" width="300" height="230" alt="Five tracked sites on the body. The two wrists, root and two soles." loading="lazy"></div>
+      <div class="hg-clip"><strong>G1 execution</strong><video playsinline muted preload="none" poster="assets/media/study/robot.jpg" src="assets/media/study/robot.mp4" aria-label="A G1 grasps and turns a green parcel on a sorting table"></video></div>
+    </div>
+    <div class="hg-pair-bar"><button type="button" id="play-pair" class="hg-button">Play both clips</button><a href="#video">Full sequence ↑</a></div>
+    <figcaption class="cap">The same sorting task, recorded in two separate runs. The person and the G1 both turn a green parcel label-side up. The center illustration marks the five sites used to describe the movement.</figcaption>
+  </figure>
+    </details>
+    <table class="system-table"><caption>Team-reported system results at operating speed</caption><thead><tr><th scope="col">Configuration</th><th scope="col">Success rate</th><th scope="col">Average cycle time</th></tr></thead><tbody><tr><th scope="row">Dex3</th><td>80%</td><td>4 s/parcel</td></tr><tr><th scope="row">Dex1-1</th><td><strong>90%</strong></td><td><strong>3 s/parcel</strong></td></tr></tbody></table>
+    <div class="prose" id="system-results">
+      <p>The Dex1-1 setup achieved a success rate 10 percentage points higher and a cycle time one second shorter. Both the hand and its control policy changed. These are field summaries for two complete systems. Trial counts and exact timing boundaries were not recorded in the summary.</p>
+    </div>
   </section>
   <section aria-labelledby="waic">
     <div class="prose">
-      <h3 id="waic">WAIC 2026</h3>
-      <p>Carrying a load requires the hands to maintain contact as the feet change support. In the indoor test, the humanoid returns for successive orange cylinders and places them at a second location. The exhibition recording follows the lift, carry and release on the WAIC show floor.</p>
+      <h3 id="waic">WAIC 2026 · Lifting and placing</h3>
+      <p>At WAIC, a task-level agent called HumanGPT and RobotGPT to lift the load at pickup and set it down at the destination. The navigation and locomotion system handled travel between the two locations.</p>
     </div>
+    <figure class="hg-routes">
+      <div class="hg-routes-inner">
+        <p class="route-label">How the agent coordinates the task</p>
+        <ol class="hg-route hg-waic-route">
+          <li>HumanGPT + RobotGPT lift the load</li>
+          <li>Navigation and locomotion move the robot to the destination</li>
+          <li>HumanGPT + RobotGPT set the load down</li>
+        </ol>
+      </div>
+      <figcaption class="cap">The agent invokes the manipulation skill twice, once at pickup and once at the destination.</figcaption>
+    </figure>
     <div class="waic-films">
       <div class="waic-pair">
         <figure class="waic-recording">
           <figcaption class="waic-film-heading"><strong>Indoor carry test · opening sequence</strong><span>2:00</span></figcaption>
           <video muted width="1920" height="1080" controls playsinline preload="none" src="assets/media/phi/waic-carry-test.mp4?v=muted2" poster="assets/media/phi/waic-carry-test.jpg" aria-label="Indoor WAIC carrying test"></video>
-          <p class="cap">Slide 28 shows the first three placements of the nine-point indoor test. Its two-minute clip plays here in full at the presentation’s 2× speed.</p>
+          <p class="cap">The indoor test shows the first three placements of orange cylinders on a nine-point route. Playback runs at 2× speed.</p>
         </figure>
         <figure class="waic-recording waic-film">
           <figcaption class="waic-film-heading"><strong>WAIC booth · full recording</strong><span>8:48</span></figcaption>
-          <video muted width="720" height="600" controls playsinline preload="none" src="assets/media/phi/waic-2026-full.mp4?v=muted2" poster="assets/media/phi/waic-2026.jpg" data-playlist="assets/media/phi/waic-source/index.m3u8?v=muted2" aria-label="Full Phibotics booth recording at WAIC 2026"></video>
-          <p class="cap">The complete Phibotics booth recording, shown at its original speed.</p>
+          <video id="waic-film" tabindex="0" muted width="720" height="600" controls playsinline preload="none" src="assets/media/phi/waic-2026-full.mp4?v=source22" poster="assets/media/phi/waic-2026.jpg?v=source22" aria-label="Full Phibotics booth recording at WAIC 2026"></video>
+          <p class="cap">Booth footage at original speed. Jump to the orange cylinder sequence below. <a href="assets/media/phi/waic-2026-full.mp4?v=source22" target="_blank" rel="noopener">Open recording ↗</a></p>
+        <nav class="chapters" aria-label="WAIC carrying sequence">
+          <a href="assets/media/phi/waic-2026-full.mp4?v=source22#t=309" data-start="309"><time>5:09</time> Approach</a>
+          <a href="assets/media/phi/waic-2026-full.mp4?v=source22#t=324" data-start="324"><time>5:24</time> Lift</a>
+          <a href="assets/media/phi/waic-2026-full.mp4?v=source22#t=339" data-start="339"><time>5:39</time> Carry</a>
+          <a href="assets/media/phi/waic-2026-full.mp4?v=source22#t=350" data-start="350"><time>5:50</time> Set down</a>
+        </nav>
         </figure>
       </div>
     </div>
-    <div class="prose">
-      <h4 id="carry-protocol">Continuous carrying across waypoints</h4>
-      <p>For each route length, we plan 50 trials. A run succeeds if the humanoid carries the load through every waypoint in order and sets it down without a drop or operator intervention.</p>
-    </div>
-    <table class="system-table carry-plan" aria-describedby="carry-assumptions">
-      <caption>Test plan · Illustrative ranges (measurements pending)</caption>
-      <thead><tr><th scope="col">Waypoints per route</th><th scope="col">Planned trials</th><th scope="col">Illustrative success rate</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">3</th><td>50</td><td>88–94%</td></tr>
-        <tr><th scope="row">4</th><td>50</td><td>84–92%</td></tr>
-        <tr><th scope="row">5</th><td>50</td><td>82–90%</td></tr>
-        <tr><th scope="row">6</th><td>50</td><td>78–88%</td></tr>
-        <tr><th scope="row">7</th><td>50</td><td>76–86%</td></tr>
-        <tr><th scope="row">8</th><td>50</td><td>72–86%</td></tr>
-        <tr><th scope="row">9</th><td>50</td><td>70–84%</td></tr>
-      </tbody>
-    </table>
-    <p class="cap" id="carry-assumptions">For planning, the ranges assume a 96–98% chance of reaching each waypoint independently. The corresponding full-route rates are rounded to the nearest whole run out of 50. No trial outcomes are represented in this table.</p>
   </section>
 </section>
-<section class="block" id="summary"><div class="prose"><h2>Summary</h2></div>
-<div class="prose">
-  <p><strong>The value of human manipulation experience extends beyond the body that produced it.</strong> A wrist trajectory tells us where a hand moved. The view from the head and the contact at the fingers help explain what that movement accomplished. HumanGPT learns to forecast these signals together, so a recording can teach the model about both a movement and its physical consequences.</p>
-  <p>The five-point reference gives that experience a route onto new hardware. It specifies where the wrists must travel and how the root and feet support them, while leaving each humanoid free to find a feasible joint motion. This lets human data collection proceed before the next robot is built. What must be learned anew is how that body can carry out the reference and respond to what it senses.</p>
-  <p>The test of transfer is whether different humanoids can preserve the same interaction. Two wrists may follow the same path even as one hand loses its grasp. Measuring task completion and contact alongside motion tracking would show which parts of a learned skill survive a change of body.</p>
-</div>
+<section class="block" id="summary">
+  <div class="prose">
+    <h2>What can we scale with human data?</h2>
+    <p><strong>Human demonstrations can supply both general motion experience and task-specific examples.</strong> We trained HumanGPT with zero robot demonstrations in either stage. The shared five-point reference lets us reuse human recordings and leave joint-level tracking and hand control to the deployment system.</p>
+    <p>The G1 experiments demonstrate this approach on two hand configurations. Measuring how performance changes with more human data requires a controlled sweep over training set size. To test transfer across different humanoids, we would keep HumanGPT and the task fixed and change the body and its controller.</p>
+  </div>
 </section>
 <section class="method-references" id="references" aria-labelledby="references-title"><h2 id="references-title">References</h2><ol><li id="ref-geocalib"><a href="https://arxiv.org/abs/2409.06704">GeoCalib: Learning Single-image Calibration with Geometric Optimization</a><span>A. Veicht et al. · ECCV 2024</span></li>
 <li id="ref-vipe"><a href="https://arxiv.org/abs/2508.10934">ViPE: Video Pose Engine for 3D Geometric Perception</a><span>J. Huang et al. · 2025</span></li>
@@ -431,13 +797,30 @@
 <li id="ref-vidihand"><a href="https://arxiv.org/abs/2611.30597">ViDiHand2: Unifying Video Diffusion Priors and Hand Geometry for 3D Hand Motion Reconstruction in the Wild</a><span>Y. Wang et al. · 2026</span></li>
 <li id="ref-smplh"><a href="https://mano.is.tue.mpg.de/">Embodied Hands: Modeling and Capturing Hands and Bodies Together</a><span>J. Romero, D. Tzionas and M. J. Black · SIGGRAPH Asia 2017</span></li>
 <li id="ref-ace"><a href="https://arxiv.org/abs/2608.20308">ACE-Ego-Hand: Repurposing Video Diffusion Models for Occlusion-Robust Egocentric 3D Hand Motion Recovery</a><span>Y. Liu et al. · 2026</span></li>
-<li id="ref-hope"><a href="https://arxiv.org/abs/2608.06192">HOPE: Hand-Object Pressure Estimation from Monocular Videos</a><span>S. Jeon, B. Kim and H. Joo · NeurIPS 2026</span></li></ol></section>
+<li id="ref-hope"><a href="https://arxiv.org/abs/2608.06192">HOPE: Hand-Object Pressure Estimation from Monocular Videos</a><span>S. Jeon, B. Kim and H. Joo · NeurIPS 2026</span></li><li id="ref-cosmos"><a href="https://research.nvidia.com/labs/cosmos-lab/cosmos-predict2.5/">Cosmos-Predict2.5</a><span>NVIDIA Cosmos Lab</span></li>
+<li id="ref-jepa"><a href="https://arxiv.org/abs/2603.14482">V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning</a><span>L. Mur-Labadia et al. · 2026</span></li>
+<li id="ref-repa"><a href="https://arxiv.org/abs/2410.06940">Representation Alignment for Generation: Training Diffusion Transformers Is Easier Than You Think</a><span>S. Yu et al. · ICLR 2025</span></li>
+<li id="ref-flow"><a href="https://arxiv.org/abs/2209.03003">Flow Straight and Fast</a><span>X. Liu, C. Gong and Q. Liu · ICLR 2023</span></li>
+</ol></section>
 </div></div>
 </main></div></div>
 <footer class="site-footer"><div class="site-container footer-grid">
-  <div><a class="identity" href="index.html#experience-phibotics"><span class="company-emblem" aria-hidden="true"><img alt="" src="assets/img/phibotics-wordmark.png"></span>Phibotics Research</a></div>
-  <div><h4>Research</h4><a href="#top">HumanGPT</a><a href="#experiments">Real-world experiments</a></div>
-  <div><h4>Zhuo Li</h4><a href="index.html#about">About</a><a href="index.html#experience-phibotics">Project Experience</a></div>
+  <div><a class="identity" href="https://rip4kobe.github.io/zhuoli.github.io/#experience-phibotics"><span class="company-emblem" aria-hidden="true"><img alt="" src="assets/img/phibotics-wordmark.png"></span>Phibotics Research</a></div>
+  <div><h4>Research</h4><a href="#top">HumanGPT</a><a href="#experiments">Results</a></div>
+  <div><h4>Zhuo Li</h4><a href="https://rip4kobe.github.io/zhuoli.github.io/#about">About</a><a href="https://rip4kobe.github.io/zhuoli.github.io/#experience-phibotics">Project Experience</a></div>
   <div><h4>Contact</h4><a href="mailto:zli@mae.cuhk.edu.hk">zli@mae.cuhk.edu.hk</a><a href="https://www.phibotics.cn/">Phibotics</a></div>
 </div><div class="footer-bottom"><div class="site-container">Article design adapted with permission from <a href="https://deltai.com/en/blog/delta-0">Delta Intelligence</a>.</div></div></footer>
+<script>
+  for (const chapter of document.querySelectorAll('.chapters a[data-start]')) {
+    chapter.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      const video = chapter.closest('figure').querySelector('video');
+      video.currentTime = Number(chapter.dataset.start);
+      video.focus({preventScroll: true});
+      video.scrollIntoView({block: 'center'});
+      video.play().catch(() => video.focus());
+    });
+  }
+</script>
 </body></html>
