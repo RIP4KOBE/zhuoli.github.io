@@ -15,6 +15,11 @@
 #paper-hotu video { object-fit: contain; }
 .trial-frames video { object-fit: contain; }
 .stars { font-size: .78rem; color: #805a05; margin-left: 5px; }
+.oss-metrics { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.oss-metric { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: .76rem; font-weight: 600; white-space: nowrap; color: var(--primary-deep); background: var(--primary-light); text-decoration: none; }
+.oss-metric:hover { text-decoration: none; filter: brightness(.96); }
+.oss-metric.is-stars { color: #805a05; background: #fef3c7; }
+.oss-metric.is-muted { color: var(--muted); background: var(--badge-bg); }
 .trial-figure img { object-fit: contain; }
 #services strong { display: block; margin-top: 10px; }
 .contact-dialog { width: min(350px,92vw); text-align: center; color: var(--text); background: var(--card); padding: 28px 22px 20px; border: 1px solid var(--border); border-radius: var(--radius-lg); }
