@@ -352,7 +352,7 @@
                     </div>
                     <h4 class="paper-title"><a href="https://arxiv.org/abs/2610.13093" target="_blank" rel="noopener noreferrer">ReAT: Residual Action Tokenization for Autoregressive Robot Policies</a></h4>
                     <p class="paper-authors">Dijia Zhan<sup>*</sup>, <strong>Zhuo Li</strong><sup>*</sup>, Xuemiao Xu, Sun Zheng, Jinyi Li, Wenjun Wang, Jie Tang</p>
-                    <p class="paper-summary">ReAT gives each discrete action token an explicit role in correcting the residual error left by the decoded prefix. Closing the loop between encoding and decoding lets autoregressive policies refine action chunks with compact token budgets.</p>
+                    <p class="paper-summary">Addressing the discrete-action interface bottleneck for autoregressive VLM and robot-use policies, ReAT gives each action token an explicit role in correcting the residual error left by the decoded prefix. Across 19 simulated and real-world tasks, ReAT outperforms baseline tokenizers—and on LIBERO, 4-token ReAT surpasses 8-token baselines at half the token budget.</p>
                     <div class="paper-links">
                       <a class="paper-link is-primary" href="https://arxiv.org/pdf/2610.13093" target="_blank" rel="noopener noreferrer">Paper</a>
                     </div>
@@ -377,7 +377,7 @@
                     </h4>
                     <p class="paper-authors">Zheng Sun<sup>*</sup>, <strong>Zhuo Li</strong>
                       <sup>*</sup>, Zhihao Li<sup>*</sup>, Heng Yi Sim, Ge Wang, Ziyue Zhu, Mingkai Jia, Fei Chen</p>
-                    <p class="paper-summary">Rebuilds and verifies a simulation world from one real demonstration, lets coding agents improve skills in it, then deploys them on four real robots.</p>
+                    <p class="paper-summary">From a single real demonstration per task, RESET rebuilds a verified real-to-sim world where coding agents autonomously self-improve manipulation skills—then transfers and deploys the resulting code across four real robots with zero target demonstrations and zero runtime LLM calls (97% unseen-layout sim success; 80% across 280 real-robot trials).</p>
                     <div class="paper-links">
                       <a class="paper-link is-primary" href="https://zainzh.github.io/RESET/" target="_blank" rel="noopener">Project</a>
                       <a class="paper-link" href="https://arxiv.org/abs/2611.31894" target="_blank" rel="noopener">Paper</a>
@@ -403,7 +403,7 @@
                     <p class="paper-authors">
                       <strong>Zhuo Li</strong>
                       <sup>*</sup>, Zheng Sun<sup>*</sup>, Dijia Zhan<sup>*</sup>, Zhihao Li<sup>*</sup>, Yiming Chen, Dianxi Li, Zhipeng Dong, Fei Chen</p>
-                    <p class="paper-summary">SteeringRSI distills feedback gathered during adaptation into reusable steering skills that guide a frozen policy on later deployments.</p>
+                    <p class="paper-summary">SteeringRSI enables harness RSI for persistent deployment by continuously evolving inference-time steering around frozen generalist policies and compiling verified adaptations into a reusable skill library, raising zero-shot physical-robot success from 35% to 65% (+30 pp) across two embodiments.</p>
                     <div class="paper-links">
                       <a href="https://rip4kobe.github.io/SteeringRSI/" class="paper-link is-primary">Project</a>
                       <a href="https://arxiv.org/abs/2612.08756" class="paper-link">Paper</a>
