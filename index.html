@@ -580,7 +580,7 @@
                     </h4>
                     <p class="paper-authors">Junjia Liu<sup>*</sup>, <strong>Zhuo Li</strong>
                       <sup>*</sup>, Minghao Yu, Zhipeng Dong, Sylvain Calinon, Darwin Caldwell, Fei Chen</p>
-                    <p class="paper-summary">HOTU uses a shared digital human model to transfer skills across humanoid robots. The related demo shows three manipulation tasks in simulation (top) and on a physical robot (bottom).</p>
+                    <p class="paper-summary">HOTU learns whole-body skills on a shared digital human by coordinating motion primitives learned separately for each body part. Humanoids with different joint layouts can then reuse those skills by adapting the motion to their own kinematics and dynamics.</p>
                     <div class="paper-links">
                       <a href="assets/files/hotu.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" class="paper-link is-primary">Paper</a>
                       <a href="https://github.com/Skylark0924/Rofunc" target="_blank" rel="noopener noreferrer" class="paper-link">Code</a>
@@ -605,7 +605,7 @@
                 <dt>Role</dt>
                 <dd>I led the <strong>HumanGPT</strong> team in exploring how to scale humanoid foundation models using multimodal human data.</dd>
                 <dt>Output</dt>
-                <dd>We built <strong>HumanGPT</strong> to forecast whole-body motion, first-person vision, and hand contact from human demonstrations. <strong>RobotGPT</strong> maps the predicted paths of the wrists, soles, and pelvis to motion a humanoid can execute.</dd>
+                <dd>We built <strong>HumanGPT</strong>, a unified world model that jointly predicts whole-body motion, first-person video, and hand contact. To train it, we assembled <strong>EgoManip-VMT</strong>, a dataset spanning <strong>2,683.5 hours</strong> of human manipulation.</dd>
                 <dt>Results</dt>
                 <dd>We tested predicted motion on a <strong>Unitree G1</strong>. With the Dex1-1 gripper, our parcel-feeding system achieved <strong>90% success</strong> and averaged <strong>3 seconds per parcel</strong>. Our team demonstrated humanoid lifting, carrying, and placement over <strong>three days at WAIC 2026</strong>.</dd>
               </dl>
