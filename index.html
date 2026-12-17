@@ -215,7 +215,7 @@
             <article id="highlight-vla" class="current-work" aria-labelledby="tab-highlight-vla">
               <div class="current-work-copy">
                 <h3>VLA-Pilot</h3>
-                <p>VLA-Pilot uses a multimodal agent to steer a pretrained robot policy zero-shot. The agent defines a reward from the task, guides the search for better actions, and revises the reward after observing the outcome.</p>
+                <p>VLA-Pilot wraps frozen generalist VLAs in a training-free agentic steering loop—reasoning task rewards (EPS-CoT), evolving action proposals, and refining from visual feedback for zero-shot real-world deployment (+0.30–0.31 MSR).</p>
                 <div class="demo-links">
                   <a href="https://rip4kobe.github.io/vla-pilot/">Project ↗</a>
                   <a href="https://arxiv.org/abs/2511.14178">Paper ↗</a>
@@ -428,7 +428,7 @@
                     </h4>
                     <p class="paper-authors">
                       <strong>Zhuo Li</strong>, Dianxi Li, Tao Teng, Quentin Rouxel, Zhipeng Dong, Dennis Hong, Darwin Caldwell, Fei Chen</p>
-                    <p class="paper-summary">BiSAIL lets humans use natural language to refine a robot’s bimanual skills during execution. A multimodal agent infers the intended change from the feedback and the scene, guiding a diffusion model to adapt the motion of both arms.</p>
+                    <p class="paper-summary">BiSAIL turns offline bimanual policies into an interactive robotic agent through a closed-loop reason–modulate–reflect cycle. Using embodied chain-of-thought reasoning (ESA-CoT) and post-adaptation reflection, the agent turns live human language feedback and visual observations into diffusion-modulated dual-arm adjustments—achieving zero-shot online adaptation across six real-world bimanual tasks and two dual-arm platforms without fine-tuning.</p>
                     <div class="paper-links">
                       <a href="https://rip4kobe.github.io/BiSAIL/" target="_blank" rel="noopener noreferrer" class="paper-link is-primary">Project</a>
                       <a href="https://arxiv.org/abs/2603.26466" target="_blank" rel="noopener noreferrer" class="paper-link">Paper</a>
@@ -450,7 +450,7 @@
                     </h4>
                     <p class="paper-authors">
                       <strong>Zhuo Li</strong>, Junjia Liu, Zhipeng Dong, Tao Teng, Quentin Rouxel, Darwin Caldwell, Fei Chen</p>
-                    <p class="paper-summary">VLA-Pilot uses a multimodal agent to steer a pretrained robot policy zero-shot. The agent defines a reward from the task, guides the search for better actions, and revises the reward after observing the outcome.</p>
+                    <p class="paper-summary">VLA-Pilot introduces a training-free agentic steering loop for frozen generalist VLAs: an embodied reasoning agent (EPS-CoT) formulates task rewards, drives evolutionary diffusion over action proposals, and iteratively refines steering from visual feedback—raising real-world zero-shot success (+0.31 MSR on DiVLA, +0.30 MSR on RDT-1B) across six tasks and two embodiments.</p>
                     <div class="paper-links">
                       <a href="https://rip4kobe.github.io/vla-pilot/" target="_blank" rel="noopener noreferrer" class="paper-link is-primary">Project</a>
                       <a href="https://arxiv.org/abs/2511.14178" target="_blank" rel="noopener noreferrer" class="paper-link">Paper</a>
