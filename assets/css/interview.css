@@ -2,8 +2,6 @@
 [hidden] { display: none !important; }
 .social-links { display: grid; grid-template-columns: repeat(4, 40px); justify-content: center; gap: 8px 10px; }
 .social-btn img { width: 20px; height: 20px; }
-.social-btn.social-rednote { padding: 0 8px; }
-.social-btn.social-rednote img { width: 21px; height: 21px; }
 .social-btn:hover img { filter: brightness(0) invert(1); }
 .hero-calligraphy video { display: block; aspect-ratio: 16 / 9; }
 .section-nav ul { margin-top: 8px; }
