@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Zhuo Li studies agentic robotics, humanoid manipulation and bimanual skills at CUHK. Explore selected work and real-robot demonstrations.">
+    <meta name="description" content="Zhuo Li studies embodied foundation models at CUHK, focusing on agentic robotics and humanoid manipulation. Explore research projects and real-robot experiments.">
     <meta name="theme-color" content="#f6f8fb">
     <title>Zhuo Li | Robotics Research at CUHK</title>
     <link rel="icon" href="assets/img/cute-robot-icon.png">
@@ -13,10 +13,10 @@
     <link rel="stylesheet" href="assets/vendor/fa-6.5.1/css/solid.min.css">
     <link rel="stylesheet" href="assets/vendor/fa-6.5.1/css/brands.min.css">
     <link rel="stylesheet" href="assets/css/zheng-sun.css">
-    <link rel="stylesheet" href="assets/css/interview.css">
+    <link rel="stylesheet" href="assets/css/interview.css?v=about-1">
     <script src="assets/js/zheng-sun-navigation.js" defer></script>
     <script src="assets/js/interview.js" defer></script>
-    <link rel="stylesheet" href="assets/css/research-in-action.css">
+    <link rel="stylesheet" href="assets/css/research-in-action.css?v=four-projects">
     <!-- Layout by Zheng Sun, used with permission. Research in action adapted from Jinhui Ye’s MIT-licensed homepage. -->
   </head>
   <body>
@@ -151,10 +151,16 @@
           <div class="card-body">
             <h2 id="heading-about" class="section-title">
               <i aria-hidden="true" class="fa-solid fa-user"></i> About Me</h2>
-            <p class="lead">I work on agentic robotics and humanoid manipulation for real-world deployment.</p>
+            <p class="lead">I work on embodied foundation models, with a particular interest in agentic robotics and humanoid manipulation.</p>
             <p class="body-text">I’m a PhD student in robotics at <strong>The Chinese University of Hong Kong</strong>, advised by Prof. Fei Chen in the <a href="https://feichenlab.com/">CLOVER Lab</a>. I’ve collaborated with <a href="https://calinon.ch/">Sylvain Calinon</a> and <a href="https://www.iit.it/people-details/-/people/darwin-caldwell">Darwin G. Caldwell</a>. I obtained my master’s at Huazhong University of Science and Technology and interned at <a href="https://www.ubtrobot.com/en/">UBTECH Robotics</a>.</p>
-            <p class="body-text">My goal is to build robots that can acquire manipulation skills and improve them through practice. I develop <a href="#paper-reset">coding agents</a> that write skill programs, test them in simulation, and use the outcomes to revise them before deployment. On humanoids, my work spans <a href="#paper-sayfuncgrasp">dexterous grasping</a> and <a href="#paper-manidp">bimanual coordination</a>. I now focus on <a href="#paper-wholebodywam">whole-body manipulation</a>.</p>
-            <ul aria-label="Research directions" class="tag-list">
+            <p class="body-text">How can a robot reason about an unfamiliar task, carry it out in the physical world, and improve with each attempt?</p>
+            <ul class="body-text research-directions" aria-label="Research directions">
+              <li><strong>Embodied Foundation Models.</strong> In <a href="#highlight-rua">Unified-RUA</a>, we combine multimodal reasoning, tool use, and continuous trajectory generation in a single vision-language model. The model learns when to act directly and when to reason or call a tool first.</li>
+              <li><strong>Agentic Self-Improvement.</strong> I study how robots use feedback to refine actions (<a href="#paper-vla-pilot">VLA-Pilot</a>), reuse successful strategies (<a href="#paper-steeringrsi">SteeringRSI</a>), and improve skills through simulated practice (<a href="#paper-reset">RESET</a>). I also co-developed the infrastructure for <a href="#experience-roboscience">BennuFork</a>, where coding agents tested robot controllers in nearly <strong>17,000 simulation batches</strong> on up to <strong>32 GPUs</strong>. At the time of evaluation, our team ranked <strong>first in Precision</strong> on RoboDojo’s mixed Agent leaderboard.</li>
+              <li><strong>Humanoid Manipulation.</strong> In <a href="#paper-wholebodywam">WholeBodyWAM</a>, I study how world-action models coordinate walking and manipulation. At Phibotics, I led algorithm development for <a href="humangpt.html">HumanGPT</a>. We trained the model on <strong>2,683.5 hours</strong> of multimodal human data and deployed it on a Unitree G1. We used <strong>no robot demonstrations</strong> for either pretraining or task-specific fine-tuning.</li>
+            </ul>
+            <p class="body-text">I am a first or co-first author on <strong>more than 10 papers</strong> in embodied AI, including manuscripts under review. My real-world experiments span single-arm robots, bimanual systems, dexterous hands, and humanoids.</p>
+            <ul aria-label="Publication shortcuts" class="tag-list">
               <li>
                 <a href="#pub-agentic">Agentic Robotics</a>
               </li>
@@ -171,6 +177,7 @@
             <div class="showcase-heading">
               <div class="showcase-tabs" aria-label="Choose a research project">
                 <button type="button" id="tab-highlight-wam" aria-controls="highlight-wam">WholeBodyWAM</button>
+                <button type="button" id="tab-highlight-rua" aria-controls="highlight-rua">Unified-RUA</button>
                 <button type="button" id="tab-highlight-reset" aria-controls="highlight-reset">RESET</button>
                 <button type="button" id="tab-highlight-vla" aria-controls="highlight-vla">VLA-Pilot</button>
               </div>
@@ -189,6 +196,24 @@
                   <source src="assets/media/wam-four-tasks.mp4" type="video/mp4">
                 </video>
                 <button class="video-control is-paused" type="button" hidden aria-label="Play WholeBodyWAM demo">
+                  <span aria-hidden="true">▶</span>
+                </button>
+              </div>
+            </article>
+            <article id="highlight-rua" class="current-work" aria-labelledby="tab-highlight-rua">
+              <div class="current-work-copy">
+                <h3>Unified-RUA</h3>
+                <p>Unified-RUA combines reasoning, tool use, and action in one vision-language model. It checks the stove temperature, then generates eight actions per forward pass.</p>
+                <div class="demo-links">
+                  <a href="https://altman-conquer.github.io/unified-rua/">Project ↗</a>
+                  <a href="https://arxiv.org/abs/2612.16356">Paper ↗</a>
+                </div>
+              </div>
+              <div class="current-work-media">
+                <video controls muted loop playsinline preload="none" poster="assets/media/unified-rua.png" aria-label="Two simulated trials. The robot places a bowl on the stove at 24°C and on a plate at 185°C. Reasoning time is omitted.">
+                  <source src="assets/media/unified-rua.mp4" type="video/mp4">
+                </video>
+                <button class="video-control is-paused" type="button" hidden aria-label="Play Unified-RUA demo">
                   <span aria-hidden="true">▶</span>
                 </button>
               </div>
