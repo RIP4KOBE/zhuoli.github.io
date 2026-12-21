@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="assets/vendor/fa-6.5.1/css/solid.min.css">
     <link rel="stylesheet" href="assets/vendor/fa-6.5.1/css/brands.min.css">
     <link rel="stylesheet" href="assets/css/zheng-sun.css">
-    <link rel="stylesheet" href="assets/css/interview.css?v=about-1">
+    <link rel="stylesheet" href="assets/css/interview.css?v=about-2">
     <script src="assets/js/zheng-sun-navigation.js" defer></script>
     <script src="assets/js/interview.js" defer></script>
     <link rel="stylesheet" href="assets/css/research-in-action.css?v=four-projects">
@@ -151,15 +151,16 @@
           <div class="card-body">
             <h2 id="heading-about" class="section-title">
               <i aria-hidden="true" class="fa-solid fa-user"></i> About Me</h2>
-            <p class="lead">I work on embodied foundation models, with a particular interest in agentic robotics and humanoid manipulation.</p>
+            <p class="lead">I work on embodied foundation models, with a particular interest in agentic robotics and <span>humanoid manipulation.</span></p>
             <p class="body-text">I’m a PhD student in robotics at <strong>The Chinese University of Hong Kong</strong>, advised by Prof. Fei Chen in the <a href="https://feichenlab.com/">CLOVER Lab</a>. I’ve collaborated with <a href="https://calinon.ch/">Sylvain Calinon</a> and <a href="https://www.iit.it/people-details/-/people/darwin-caldwell">Darwin G. Caldwell</a>. I obtained my master’s at Huazhong University of Science and Technology and interned at <a href="https://www.ubtrobot.com/en/">UBTECH Robotics</a>.</p>
-            <p class="body-text">How can a robot reason about an unfamiliar task, carry it out in the physical world, and improve with each attempt?</p>
+            <p class="body-text">I am interested in a central question: How can we bring general-purpose reasoning into the physical world and enable robots to continually improve through interaction?</p>
+            <p class="body-text">My research explores three closely connected directions:</p>
             <ul class="body-text research-directions" aria-label="Research directions">
               <li><strong>Embodied Foundation Models.</strong> In <a href="#highlight-rua">Unified-RUA</a>, we combine multimodal reasoning, tool use, and continuous trajectory generation in a single vision-language model. The model learns when to act directly and when to reason or call a tool first.</li>
               <li><strong>Agentic Self-Improvement.</strong> I study how robots use feedback to refine actions (<a href="#paper-vla-pilot">VLA-Pilot</a>), reuse successful strategies (<a href="#paper-steeringrsi">SteeringRSI</a>), and improve skills through simulated practice (<a href="#paper-reset">RESET</a>). I also co-developed the infrastructure for <a href="#experience-roboscience">BennuFork</a>, where coding agents tested robot controllers in nearly <strong>17,000 simulation batches</strong> on up to <strong>32 GPUs</strong>. At the time of evaluation, our team ranked <strong>first in Precision</strong> on RoboDojo’s mixed Agent leaderboard.</li>
               <li><strong>Humanoid Manipulation.</strong> In <a href="#paper-wholebodywam">WholeBodyWAM</a>, I study how world-action models coordinate walking and manipulation. At Phibotics, I led algorithm development for <a href="humangpt.html">HumanGPT</a>. We trained the model on <strong>2,683.5 hours</strong> of multimodal human data and deployed it on a Unitree G1. We used <strong>no robot demonstrations</strong> for either pretraining or task-specific fine-tuning.</li>
             </ul>
-            <p class="body-text">I am a first or co-first author on <strong>more than 10 papers</strong> in embodied AI, including manuscripts under review. My real-world experiments span single-arm robots, bimanual systems, dexterous hands, and humanoids.</p>
+            <p class="body-text">I am a first or co-first author on <strong>more than 10 papers</strong> in embodied AI. I have extensive <a href="#real-robots">real-world deployment experience</a> with single-arm robots, bimanual systems, dexterous hands, and humanoids.</p>
             <ul aria-label="Publication shortcuts" class="tag-list">
               <li>
                 <a href="#pub-agentic">Agentic Robotics</a>
@@ -178,8 +179,8 @@
               <div class="showcase-tabs" aria-label="Choose a research project">
                 <button type="button" id="tab-highlight-wam" aria-controls="highlight-wam">WholeBodyWAM</button>
                 <button type="button" id="tab-highlight-rua" aria-controls="highlight-rua">Unified-RUA</button>
-                <button type="button" id="tab-highlight-reset" aria-controls="highlight-reset">RESET</button>
                 <button type="button" id="tab-highlight-vla" aria-controls="highlight-vla">VLA-Pilot</button>
+                <button type="button" id="tab-highlight-reset" aria-controls="highlight-reset">RESET</button>
               </div>
             </div>
             <article id="highlight-wam" class="current-work" aria-labelledby="tab-highlight-wam">
@@ -218,25 +219,6 @@
                 </button>
               </div>
             </article>
-            <article id="highlight-reset" class="current-work" aria-labelledby="tab-highlight-reset">
-              <div class="current-work-copy">
-                <h3>RESET</h3>
-                <p>RESET lets coding agents refine robot skills in a simulator built from one demonstration per task. The skills succeeded in 80% of 280 trials across four real robots.</p>
-                <div class="demo-links">
-                  <a href="https://zainzh.github.io/RESET/">Project ↗</a>
-                  <a href="https://arxiv.org/abs/2611.31894">Paper ↗</a>
-                  <a href="https://github.com/ZainZh/RESET">Code ↗</a>
-                </div>
-              </div>
-              <div class="current-work-media">
-                <video controls muted loop playsinline preload="none" poster="assets/media/reset-showcase.webp" aria-label="RESET real-robot demonstration">
-                  <source src="assets/media/reset-showcase.mp4" type="video/mp4">
-                </video>
-                <button class="video-control is-paused" type="button" hidden aria-label="Play RESET demo">
-                  <span aria-hidden="true">▶</span>
-                </button>
-              </div>
-            </article>
             <article id="highlight-vla" class="current-work" aria-labelledby="tab-highlight-vla">
               <div class="current-work-copy">
                 <h3>VLA-Pilot</h3>
@@ -252,6 +234,25 @@
                 </video>
                 <span class="media-badge" id="vla-deployment-label">Zero-shot deployment</span>
                 <button class="video-control is-paused" type="button" hidden aria-label="Play VLA-Pilot demo">
+                  <span aria-hidden="true">▶</span>
+                </button>
+              </div>
+            </article>
+            <article id="highlight-reset" class="current-work" aria-labelledby="tab-highlight-reset">
+              <div class="current-work-copy">
+                <h3>RESET</h3>
+                <p>RESET lets coding agents refine robot skills in a simulator built from one demonstration per task. The skills succeeded in 80% of 280 trials across four real robots.</p>
+                <div class="demo-links">
+                  <a href="https://zainzh.github.io/RESET/">Project ↗</a>
+                  <a href="https://arxiv.org/abs/2611.31894">Paper ↗</a>
+                  <a href="https://github.com/ZainZh/RESET">Code ↗</a>
+                </div>
+              </div>
+              <div class="current-work-media">
+                <video controls muted loop playsinline preload="none" poster="assets/media/reset-showcase.webp" aria-label="RESET real-robot demonstration">
+                  <source src="assets/media/reset-showcase.mp4" type="video/mp4">
+                </video>
+                <button class="video-control is-paused" type="button" hidden aria-label="Play RESET demo">
                   <span aria-hidden="true">▶</span>
                 </button>
               </div>

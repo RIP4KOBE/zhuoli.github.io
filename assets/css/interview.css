@@ -4,7 +4,8 @@
 .social-btn img { width: 20px; height: 20px; }
 .social-btn:hover img { filter: brightness(0) invert(1); }
 .hero-calligraphy video { display: block; aspect-ratio: 16 / 9; }
-#about .lead { text-wrap: balance; }
+#about .lead { text-align: center; }
+#about .lead span, #about a[href="#real-robots"] { display: inline-block; }
 #about .body-text { text-wrap: pretty; }
 #about .body-text strong { color: var(--text); font-weight: 600; }
 .research-directions { margin: 12px 0; padding-inline-start: 1.25em; list-style: disc; }
